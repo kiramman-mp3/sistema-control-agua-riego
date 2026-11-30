@@ -18,7 +18,11 @@ La guía no documenta estas funciones como disponibles.
 
 - **Corregido (2026-11-13):** el ingreso decía "Usuario o Cédula"; ahora dice **Cédula** y solo acepta 10 dígitos (también lo valida el servidor).
 - **Corregido (2026-11-13):** el horario de atención es el del pie, **sábados de 08:00 a 12:00**, también en "Mi cuenta".
-- **Corregido (2026-11-13):** "Mi cuenta" ya no ofrece "Recaudación Presencial": indica que los pagos son **solo por transferencia bancaria** y dónde entregar el comprobante. La caja de la directiva sigue aceptando **Transferencia** y **Depósito** (ambos con referencia bancaria); si la Junta quiere solo transferencia también en la caja, hay que quitar "Depósito" del formulario de cobro.
+- **Corregido (2026-11-13):** "Mi cuenta" ya no ofrece "Recaudación Presencial": indica cómo pagar y dónde entregar el comprobante.
+- **Corregido (2026-11-29):** la Junta confirmó que se acepta **transferencia y depósito** bancario. "Mi cuenta" decía "solo por transferencia"; ahora dice "transferencia o depósito", igual que la caja.
+- **Corregido (2026-11-29):** el **comprobante bancario es obligatorio también en el cobro de multas** (antes solo en el agua anual). Sin comprobante no se registra ningún pago.
+- **Corregido (2026-11-29):** la vista previa y la confirmación del Pago anual decían "Vence el 31 de diciembre"; ahora explican la regla real: sin recargo hasta el 31 de marzo y un recargo único del 10 % desde el 1 de abril. La noticia de ejemplo de los datos de prueba se reescribió con la misma regla.
+- **Corregido (2026-11-29):** el aviso de "¿Olvidó su contraseña?" ya no dice que la temporal se entrega de forma presencial; indica el WhatsApp y el horario de la Junta.
 - **Corregido (2026-11-26):** la cuenta bancaria que muestra "Mi cuenta" ya es la real de la Junta: Cuenta de Ahorros de la Cooperativa de Ahorro y Crédito OSCUS Ltda., N° 004619599711, titular Junta de Agua La Jones, RUC 1891793800001. Está en un solo lugar, `CUENTA_BANCARIA_JUNTA` en `frontend/src/app/pages/inicio/informacion-junta.data.ts`.
 - Las capturas `docs/assets/04-inicio-de-sesion.png` y `docs/assets/40-mi-cuenta.png` se tomaron antes de este cambio y muestran los textos anteriores.
 - El encabezado del PDF del cronograma dice "JUNTA ADMINISTRADORA DE AGUA POTABLE Y RIEGO", y el resto del sistema "Junta de Agua y Riego". Conviene unificar el nombre oficial.
