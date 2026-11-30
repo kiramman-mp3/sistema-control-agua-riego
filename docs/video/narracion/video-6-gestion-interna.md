@@ -84,9 +84,7 @@ Está hecho para que todas las personas veamos las mismas cuentas, los mismos tu
 
 [pausa]
 
-Si tiene dudas, acérquese a la secretaría los sábados, de ocho de la mañana a doce del día, en el Complejo Promacero, sector La Merced.
-
-También puede escribir al WhatsApp de la Junta, cero nueve ocho, tres cinco cinco, tres cuatro cinco siete.
+Si tiene dudas, escriba por WhatsApp a la directiva de la Junta, cualquier día. El número es cero nueve ocho, tres cinco cinco, tres cuatro cinco siete.
 
 [pausa]
 

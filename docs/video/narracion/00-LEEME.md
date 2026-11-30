@@ -39,7 +39,6 @@ Si agrega frases nuevas, siga estas reglas:
 | PROMACERO | Promacero (en minúscula, para que no la deletree) |
 | 10 % | diez por ciento |
 | 31 de marzo | treinta y uno de marzo |
-| 08:00 a 12:00 | de ocho de la mañana a doce del día |
 | 098 355 3457 | cero nueve ocho, tres cinco cinco, tres cuatro cinco siete |
 | m² | metros cuadrados |
 | 10.000 m² | diez mil metros cuadrados |
@@ -68,7 +67,7 @@ Qué mirar al escuchar la prueba: cómo dice «guásap», «pe de efe» y «Prom
 
 ## Datos de contacto confirmados (para el cierre)
 
-- Atención: sábados de ocho de la mañana a doce del día.
+- No hay horario de atención: las consultas se hacen por WhatsApp a la directiva, cualquier día.
 - Sede: Complejo PROMACERO, sector La Merced, cantón Patate.
-- WhatsApp y teléfono: cero nueve ocho, tres cinco cinco, tres cuatro cinco siete.
+- WhatsApp de la directiva: cero nueve ocho, tres cinco cinco, tres cuatro cinco siete.
 - Correo: juntalajones arroba gmail punto com.

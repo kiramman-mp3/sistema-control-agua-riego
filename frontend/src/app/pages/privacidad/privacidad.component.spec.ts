@@ -35,7 +35,7 @@ describe('Aviso de privacidad', () => {
     expect(el.querySelectorAll('section h2').length).toBe(AVISO_PRIVACIDAD.secciones.length);
   });
 
-  it('no da la dirección de la sede: remite a Contacto y atención del inicio', async () => {
+  it('no da la dirección de la sede: remite a Contacto del inicio', async () => {
     expect(JSON.stringify(AVISO_PRIVACIDAD)).not.toMatch(/PROMACERO|La Merced/);
     await TestBed.configureTestingModule({
       imports: [PrivacidadComponent],

@@ -2,9 +2,10 @@
  * Contenido de la información de la Junta que se muestra en el inicio.
  *
  * Los textos de quiénes somos, órganos de dirección, misión y directiva los proporcionó la Junta.
- * La dirección de la sede la proporcionó la Junta. El horario, el teléfono y el correo siguen
- * pendientes de confirmar. Para actualizar cualquiera basta con editar este archivo; la portada no
- * necesita otros cambios.
+ * La dirección de la sede, el WhatsApp y el correo los confirmó la Junta. La Junta no tiene horario
+ * de atención: las consultas se hacen por WhatsApp a la directiva cualquier día, por eso no se
+ * publica ningún horario. Para actualizar cualquier dato basta con editar este archivo; la portada
+ * no necesita otros cambios.
  */
 import { NOMBRES_DIRECTIVA } from '../../core/utils/directiva';
 
@@ -21,9 +22,8 @@ export interface DatoContacto {
   icono: string;
 }
 
-/** Sede y horario: se muestran en el inicio y en el pie de página. */
+/** Sede y contacto: se muestran en el inicio y en el pie de página. */
 export const SEDE_JUNTA = 'Complejo PROMACERO, Sector La Merced';
-export const ATENCION_JUNTA = 'Sábados de 08:00 a 12:00';
 export const TELEFONO_JUNTA = '098 355 3457';
 export const CORREO_JUNTA = 'juntalajones@gmail.com';
 
@@ -71,15 +71,13 @@ export const INFORMACION_JUNTA = {
     { cargo: 'Secretario', ...NOMBRES_DIRECTIVA.secretario, icono: 'ri-quill-pen-line' },
     { cargo: 'Tesorera', titulo: 'Ing.', nombre: 'Natalia Barrera', icono: 'ri-wallet-3-line' },
   ] as MiembroDirectiva[],
-  // TODO: confirmar horario, teléfono y correo con la Junta.
   contacto: [
     {
       etiqueta: 'Dirección de la sede',
       valor: SEDE_JUNTA,
       icono: 'ri-map-pin-line',
     },
-    { etiqueta: 'Atención', valor: ATENCION_JUNTA, icono: 'ri-time-line' },
-    { etiqueta: 'Teléfono', valor: TELEFONO_JUNTA, icono: 'ri-phone-line' },
+    { etiqueta: 'WhatsApp de la directiva', valor: TELEFONO_JUNTA, icono: 'ri-whatsapp-line' },
     { etiqueta: 'Correo', valor: CORREO_JUNTA, icono: 'ri-mail-line' },
   ] as DatoContacto[],
 };

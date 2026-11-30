@@ -10,7 +10,7 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { REQUISITOS_PASSWORD, problemaConPassword } from '../../core/auth/password-policy';
 import { AYUDAS_FORMULARIO } from '../../core/directives/formularios';
 import { mensajeAmigable } from '../../core/utils/errores';
-import { ATENCION_JUNTA, TELEFONO_JUNTA } from '../inicio/informacion-junta.data';
+import { TELEFONO_JUNTA } from '../inicio/informacion-junta.data';
 
 /**
  * Mensaje para el usuario según el error HTTP. Sin respuesta (status 0) el problema es la red
@@ -45,7 +45,6 @@ export class LoginComponent implements OnInit {
   exitoMensaje = '';
   readonly requisitosPassword = REQUISITOS_PASSWORD;
   readonly telefono = TELEFONO_JUNTA;
-  readonly atencion = ATENCION_JUNTA;
 
   private authService = inject(AuthService);
   private router = inject(Router);

@@ -40,7 +40,7 @@ Un solo video de 40 minutos no lo ve nadie completo. Se propone una **serie de 6
 - Usar las mismas palabras que ve en pantalla: **usuario** y **usuaria** (no "socio" ni "comunero"), **lote**, **turno**, **minga**, **asamblea**, **Mi cuenta**, **Gestión**. No decir "dashboard", "módulo", "login", "backend" ni "base de datos".
 - Siempre decir **qué hago** y **para qué sirve**: "Pulse *Nuevo usuario*. Esto sirve para que la persona quede en la lista de la Junta."
 - Repetir lo importante dos veces: la primera vez al hacerlo, la segunda en el resumen del final.
-- Cada video termina con **"Lo que debe recordar"** (3 ideas) y con a quién acudir si tiene dudas (secretaría, sábados de 08:00 a 12:00).
+- Cada video termina con **"Lo que debe recordar"** (3 ideas) y con a quién acudir si tiene dudas (WhatsApp de la directiva, cualquier día; no hay horario de atención).
 
 ### Cómo grabar
 
@@ -66,7 +66,7 @@ Al comparar las pantallas con la documentación aparecieron diferencias. Se acor
 | 3 | Comprobante bancario al cobrar | **Obligatorio en el agua anual y en las multas** (antes solo en el agua anual) | Cambiado en pantalla y servidor, con pruebas |
 | 4 | Formas de pago | **Transferencia y depósito**. "Mi cuenta" decía "solo por transferencia" | Texto corregido |
 | 5 | Aviso de 15 minutos antes | Sigue en el cronograma, pero **el video no lo destaca** | Sin cambio en pantalla |
-| 6 | Contraseña olvidada | "Escriba al WhatsApp de la Junta (098 355 3457) para avisar, o acérquese los sábados de 08:00 a 12:00". Se quitó la frase de la entrega en persona | Texto corregido |
+| 6 | Contraseña olvidada | "Escriba por WhatsApp a la directiva (098 355 3457) para avisar". Se quitó la frase de la entrega en persona y, el 2026-11-30, también la secretaría y el horario, porque la Junta no tiene horario de atención | Texto corregido |
 | 7 | Funciones sin pantalla | Anular un egreso o una obligación, o crear sectores, no se hace desde la pantalla: el video 5 dice que se pide a soporte | Solo en el video |
 | 8 | Contacto | Horario, teléfono y correo **confirmados** | — |
 | 9 | Documentos viejos | `GUIA_DE_PRESENTACION.md` está desactualizada (habla de "comuneros" y "turno adicional"); no usarla como fuente. La Guía de usuario ya se actualizó | Guía actualizada |
@@ -140,7 +140,7 @@ DIRECTIVA (Administrador / Tesorero)  →  menú lateral "Gestión"
 | En pantalla | Narración |
 |---|---|
 | Recorrer **Quiénes somos** y **Nuestra misión** (ir rápido). Mostrar **Órganos de Dirección** (presidente, vicepresidente, secretario, tesorera). | "Aquí encuentra quiénes somos, nuestra misión y quiénes forman la directiva." |
-| Mostrar **Contacto y atención**: Complejo PROMACERO, sector La Merced; sábados de 08:00 a 12:00; teléfono; correo. | "Y aquí, dónde y cuándo atendemos: **los sábados de ocho de la mañana a doce del día**, en el Complejo PROMACERO, sector La Merced." |
+| Mostrar **Contacto**: Complejo PROMACERO, sector La Merced; WhatsApp de la directiva; correo. | "Y aquí, cómo comunicarse con nosotros: la dirección de la sede, el WhatsApp de la directiva y el correo. **Las consultas se hacen por WhatsApp, cualquier día.**" |
 
 ### Escena 1.5 — El cronograma de riego (2:30 – 3:40)
 
@@ -200,7 +200,7 @@ DIRECTIVA (Administrador / Tesorero)  →  menú lateral "Gestión"
 | Aparece el mensaje azul *"Está usando una contraseña temporal…"*. Mostrar los tres campos. | "La **primera vez**, la directiva le entrega una **contraseña temporal**. El sistema le pide cambiarla por una suya. Escriba la nueva **dos veces**." |
 | Resaltar el texto de requisitos bajo el campo. Escribir una contraseña corta y mostrar el error; luego una válida. | "Debe tener **al menos diez caracteres**, con **letras y números**. No puede contener su cédula ni ser muy común, como 'Junta2026'. Piense en una frase que usted recuerde." |
 | Pulsar **Cambiar Contraseña**. | "Pulse **Cambiar Contraseña**. Listo: ya está dentro." |
-| Volver al login con **¿Olvidó su contraseña?** y mostrar el aviso. | "¿Y si se le olvida? Pulse **¿Olvidó su contraseña?**. El aviso le dice qué hacer: **escribir al WhatsApp de la Junta**, cero nueve ocho, tres cinco cinco, tres cuatro cinco siete, para avisar, o **acercarse a la secretaría los sábados de ocho a doce**. La directiva le dará una contraseña temporal." |
+| Volver al login con **¿Olvidó su contraseña?** y mostrar el aviso. | "¿Y si se le olvida? Pulse **¿Olvidó su contraseña?**. El aviso le dice qué hacer: **escribir por WhatsApp a la directiva**, cero nueve ocho, tres cinco cinco, tres cuatro cinco siete, para avisar. La directiva le dará una contraseña temporal." |
 | Mostrar (con texto en pantalla) la advertencia de bloqueo. | "Un cuidado: si se equivoca **cinco veces seguidas**, el sistema bloquea el ingreso por **quince minutos**. No es un daño: espere, o pida a la directiva que lo desbloquee." |
 
 ### Escena 2.3 — Mi cuenta (2:30 – 4:30)
@@ -224,7 +224,7 @@ DIRECTIVA (Administrador / Tesorero)  →  menú lateral "Gestión"
 | En pantalla | Narración |
 |---|---|
 | Resaltar el bloque **Puntos de Pago Autorizados**: cuenta de ahorros de la Cooperativa OSCUS a nombre de la Junta de Agua La Jones. | "Los pagos se hacen por **transferencia o depósito bancario**. Los datos de la cuenta de la Junta están aquí, a nombre de la **Junta de Agua La Jones**. Anótelos con calma." |
-| Resaltar *"Entrega del comprobante: Complejo PROMACERO… Sábados de 08:00 a 12:00"*. | "Después de transferir, **lleve o envíe el comprobante a la Junta**, los sábados de ocho a doce. La directiva **registra su pago** y le da su recibo." |
+| Resaltar *"Envío del comprobante: por WhatsApp a la directiva, al 098 355 3457"*. | "Después de transferir, **envíe el comprobante por WhatsApp a la directiva**. La directiva **registra su pago** y le da su recibo." |
 | Texto en pantalla: "No se paga en efectivo". | "Recuerde: **no se recibe efectivo**. Y si usted ya pagó y todavía le aparece pendiente, es porque falta que la directiva registre su pago. Lleve su comprobante." |
 
 ### Escena 2.5 — Mis lotes (5:15 – 5:50)
@@ -245,7 +245,7 @@ DIRECTIVA (Administrador / Tesorero)  →  menú lateral "Gestión"
 **Cierre — "Lo que debe recordar"**
 1. Su cédula es su usuario; la contraseña temporal se cambia al primer ingreso.
 2. En **Mi cuenta** ve todo lo que debe y todo lo que ya pagó.
-3. Se paga por **transferencia o depósito**; luego lleve el comprobante a la Junta, sábados de 08:00 a 12:00.
+3. Se paga por **transferencia o depósito**; luego envíe el comprobante por WhatsApp a la directiva.
 
 ---
 
@@ -528,7 +528,7 @@ DIRECTIVA (Administrador / Tesorero)  →  menú lateral "Gestión"
 
 | En pantalla | Narración |
 |---|---|
-| Pantalla final con el logotipo, la dirección del sistema, y el texto: *Atención: sábados de 08:00 a 12:00 · Complejo PROMACERO, sector La Merced · 098 355 3457 · juntalajones@gmail.com*. | "Ese es el sistema de nuestra Junta. Está hecho para que todos veamos las mismas cuentas, los mismos turnos y las mismas convocatorias. Si tiene dudas, acérquese a la secretaría los sábados de ocho a doce. **Gracias por cuidar el agua de todos.**" |
+| Pantalla final con el logotipo, la dirección del sistema, y el texto: *WhatsApp de la directiva: 098 355 3457 · Complejo PROMACERO, sector La Merced · juntalajones@gmail.com*. | "Ese es el sistema de nuestra Junta. Está hecho para que todos veamos las mismas cuentas, los mismos turnos y las mismas convocatorias. Si tiene dudas, escriba por WhatsApp a la directiva, cualquier día. **Gracias por cuidar el agua de todos.**" |
 
 **Cierre — "Lo que debe recordar"**
 1. Noticias y convocatorias salen al portal apenas se publican.
@@ -556,7 +556,7 @@ DIRECTIVA (Administrador / Tesorero)  →  menú lateral "Gestión"
 | ¿Hay recargo? | Sí: 10 % **una sola vez** si el agua se paga después del 31 de marzo. |
 | ¿Dónde veo el acta? | En **Comunicaciones → Ver Acta Firmada**, con la sesión iniciada. |
 | Pagué y sigue pendiente | Falta que la directiva registre su pago. Lleve su comprobante. |
-| Olvidé mi contraseña | Escriba al WhatsApp de la Junta (098 355 3457) o acérquese los sábados de 08:00 a 12:00: la directiva le da una temporal. |
+| Olvidé mi contraseña | Escriba por WhatsApp a la directiva (098 355 3457): le da una temporal. |
 | Mi sesión se cerró en todos lados | Es normal: **Cerrar Sesión** cierra la cuenta en todos los aparatos. |
 
 ## 6. Lista de verificación antes de grabar

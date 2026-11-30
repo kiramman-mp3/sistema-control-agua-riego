@@ -44,9 +44,9 @@ Pulse «Cambiar Contraseña». Listo, ya está dentro.
 
 ¿Y si se le olvida? Pulse «¿Olvidó su contraseña?».
 
-El aviso le dice qué hacer. Escriba al WhatsApp de la Junta. El número es cero nueve ocho, tres cinco cinco, tres cuatro cinco siete.
+El aviso le dice qué hacer. Escriba por WhatsApp a la directiva de la Junta. El número es cero nueve ocho, tres cinco cinco, tres cuatro cinco siete.
 
-O acérquese a la secretaría los sábados, de ocho de la mañana a doce del día. La directiva le dará una contraseña temporal.
+Puede escribir cualquier día. La directiva le dará una contraseña temporal.
 
 [pausa]
 
@@ -94,7 +94,7 @@ Los datos de la cuenta están en esta caja, a nombre de la Junta de Agua La Jone
 
 [pausa larga]
 
-Después de pagar, lleve o envíe el comprobante a la Junta. La atención es los sábados, de ocho de la mañana a doce del día.
+Después de pagar, envíe el comprobante por WhatsApp a la directiva. Puede hacerlo cualquier día.
 
 La directiva registra su pago y le da su recibo.
 

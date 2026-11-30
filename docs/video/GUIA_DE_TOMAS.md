@@ -49,7 +49,7 @@ Para la persona que **graba la pantalla**. Dice qué preparar antes de cada vide
 2. Botón sol/luna: pulsar, esperar, pulsar de nuevo.
 3. Carrusel de noticias → abrir una → volver.
 4. Próximas mingas y asambleas.
-5. Quiénes somos → Órganos de Dirección → Contacto y atención (detenerse en el horario).
+5. Quiénes somos → Órganos de Dirección → Contacto (detenerse en el WhatsApp de la directiva).
 6. Sectores y Distribución de Agua → «Ver cronograma de riego» del sector con día vacío.
 7. En la ventana: cambiar de sector → «Planilla» ↔ «Tarjetas» → pulsar un día vacío (se ve el aviso) → «Toda la semana» → «Imprimir» (cerrar la vista de impresión) → cerrar con la X.
 8. Comunicaciones → «Asambleas» → filtros → «Limpiar filtros» → convocatoria en PDF (cerrar) → «Ver asambleas pasadas».
@@ -177,7 +177,7 @@ Para la persona que **graba la pantalla**. Dice qué preparar antes de cada vide
 3. Inventario → «Registrar bien» → mostrar el valor total.
 4. Plan anual → «Nuevo plan» → «Actividad» → «Editar» → estado «Cumplida».
 5. «WhatsApp Web» → «Conectar WhatsApp» → código QR → (grabación del teléfono) → «WhatsApp conectado» → elegir el grupo → «Usar este grupo» → «Desvincular».
-6. Pantalla final con el logotipo y el contacto: atención sábados de 08:00 a 12:00, Complejo PROMACERO (sector La Merced), 098 355 3457, juntalajones@gmail.com.
+6. Pantalla final con el logotipo y el contacto: WhatsApp de la directiva 098 355 3457, Complejo PROMACERO (sector La Merced), juntalajones@gmail.com.
 
 ## 7. Después de grabar
 
