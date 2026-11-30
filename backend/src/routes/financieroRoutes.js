@@ -64,7 +64,7 @@ router.post('/obligaciones/:id/anular', ...soloTesorero, financieroController.an
  *     security: [{ bearerAuth: [] }]
  *   post:
  *     tags: [Gestión Financiera]
- *     summary: Registrar pago completo por transferencia o depósito, con referencia bancaria obligatoria
+ *     summary: Registrar pago completo por transferencia o depósito, con referencia y comprobante bancario obligatorios (multipart, campo archivo)
  *     security: [{ bearerAuth: [] }]
  * /financiero/pagos/{id}/anular:
  *   post:
@@ -105,7 +105,7 @@ router.get('/pagos/:id', verificarToken, financieroController.getPagoById);
  */
 router.post('/pagos/:id/comprobante', ...soloTesorero, recibirArchivo, comprobantes.general.subir);
 router.get('/pagos/:id/comprobante', verificarToken, comprobantes.general.descargar);
-router.post('/pagos', ...soloTesorero, financieroController.registrarPago);
+router.post('/pagos', ...soloTesorero, recibirArchivo, financieroController.registrarPago);
 router.post('/pagos/:id/anular', ...soloTesorero, financieroController.anularPago);
 
 /**

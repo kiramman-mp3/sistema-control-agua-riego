@@ -246,19 +246,28 @@ describe('Cobro en caja', () => {
     expect(c.pagoRegistradoTipo()).toBe('AGUA');
   });
 
-  it('las multas y otros rubros se cobran con el pago general y permiten adjuntar el comprobante bancario', async () => {
+  it('las multas y otros rubros se cobran con el pago general y exigen el comprobante bancario', async () => {
     const { c, registrarPago, registrarPagoAnualAgua } = crear();
     c.pestana.set('OTRAS');
     c.metodo.set('DEPOSITO');
     c.referencia.set('778899');
+    expect(c.bloqueo(), 'sin comprobante no se puede registrar').toContain('comprobante');
     await c.cobrar();
-    expect(registrarPago).toHaveBeenCalledWith({
-      persona_id: 7,
-      obligacionesIds: [2, 1],
-      metodo: 'DEPOSITO',
-      referencia: '778899',
-      observacion: undefined,
-    });
+    expect(registrarPago).not.toHaveBeenCalled();
+    c.comprobanteArchivo.set(COMPROBANTE);
+    expect(c.bloqueo()).toBe('');
+    await c.cobrar();
+    expect(registrarPago).toHaveBeenCalledWith(
+      {
+        persona_id: 7,
+        obligacionesIds: [2, 1],
+        metodo: 'DEPOSITO',
+        referencia: '778899',
+        observacion: undefined,
+      },
+      COMPROBANTE,
+    );
+    expect(c.comprobanteArchivo(), 'el comprobante se limpia tras registrar').toBeNull();
     expect(c.pestana(), 'después de cobrar sigue en la misma pestaña').toBe('OTRAS');
     expect(registrarPagoAnualAgua).not.toHaveBeenCalled();
     expect(c.comprobante()?.numero).toBe('REC-000015');

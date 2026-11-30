@@ -393,12 +393,12 @@
         <div class="card payment-info-card">
           <h4><i class="ri-bank-card-line" aria-hidden="true"></i> Puntos de Pago Autorizados</h4>
           <p class="caption">
-            Los pagos se reciben solo por transferencia bancaria. Después de transferir, entregue o
+            Los pagos se reciben por transferencia o depósito bancario. Después de pagar, entregue o
             envíe el comprobante a la Junta para que la directiva registre su pago.
           </p>
           <ul class="payment-list">
             <li>
-              <strong>Transferencia Bancaria:</strong> {{ cuenta.tipo }} {{ cuenta.banco }} N°
+              <strong>Transferencia o depósito:</strong> {{ cuenta.tipo }} {{ cuenta.banco }} N°
               {{ cuenta.numero }} — {{ cuenta.titular }} (RUC: {{ cuenta.ruc }}).
             </li>
             <li><strong>Entrega del comprobante:</strong> {{ sede }} ({{ atencion }}).</li>

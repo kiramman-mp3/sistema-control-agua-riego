@@ -6,7 +6,7 @@ const request = require('supertest');
 const app = require('../../src/app');
 const db = require('../../src/config/db');
 const { hoy } = require('../../src/shared/dates');
-const { crearUsuario, crearPersona, auth, conceptoId, crearObligacion, crearSector, crearLote } = require('../helpers/fixtures');
+const { crearUsuario, crearPersona, auth, conceptoId, crearObligacion, crearSector, crearLote, conDatosDePago } = require('../helpers/fixtures');
 
 let admin, usuario, vecino, aguaId, multaAsambleaId;
 
@@ -26,7 +26,7 @@ before(async () => {
 after(closeDatabase);
 
 const tarifa = (body) => request(app).post('/api/financiero/tarifas').set(auth(admin)).send({ concepto_id: aguaId, ...body });
-const pagar = (body) => request(app).post('/api/financiero/pagos').set(auth(admin)).send({ metodo: 'TRANSFERENCIA', referencia: 'TRF-123', ...body });
+const pagar = (body, opciones) => conDatosDePago(request(app).post('/api/financiero/pagos').set(auth(admin)), { metodo: 'TRANSFERENCIA', referencia: 'TRF-123', ...body }, opciones);
 const EVIDENCIA = Buffer.from('%PDF-1.4\nFactura de prueba\n%%EOF');
 /** Registra un egreso: multipart con la evidencia (obligatoria), salvo que se pida sin ella. */
 const crearEgreso = (cuerpo, { evidencia = true, quien = admin } = {}) => {
