@@ -102,7 +102,7 @@ La directiva registra su pago y le da su recibo.
 
 Recuerde: no se recibe efectivo.
 
-Y si usted ya pagó y todavía le aparece pendiente, es porque falta que la directiva registre su pago. Lleve su comprobante.
+Y si usted ya pagó y todavía le aparece pendiente, es porque falta que la directiva registre su pago. Envíe su comprobante por WhatsApp.
 
 ## Escena 2.5 — Mis lotes (5:15)
 
@@ -120,7 +120,7 @@ El botón «Ver en Google Maps» le muestra dónde está en el mapa.
 
 Y aquí están los días y las horas de riego de su sector.
 
-Si algo de esto está mal, avise en la secretaría para corregirlo.
+Si algo de esto está mal, avise por WhatsApp a la directiva para corregirlo.
 
 ## Escena 2.6 — Cerrar sesión (5:50)
 
@@ -136,7 +136,7 @@ Uno: su cédula es su usuario. La contraseña temporal se cambia en el primer in
 
 Dos: en «Mi cuenta» ve todo lo que debe y todo lo que ya pagó.
 
-Tres: se paga por transferencia o depósito. Luego lleve el comprobante a la Junta, los sábados, de ocho a doce.
+Tres: se paga por transferencia o depósito. Luego envíe el comprobante por WhatsApp a la directiva.
 
 [pausa]
 

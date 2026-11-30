@@ -530,10 +530,10 @@ Las confirmaciones (por ejemplo, "Noticia publicada.") aparecen en la esquina su
 | Problema | Qué hacer |
 |---|---|
 | No puedo entrar y la contraseña es correcta | Espere 15 minutos o pida a la directiva que desbloquee la cuenta |
-| Olvidé la contraseña | Acuda a la secretaría; la directiva le dará una temporal |
+| Olvidé la contraseña | Escriba por WhatsApp a la directiva; le dará una temporal |
 | El código de verificación no funciona | Revise que la hora del teléfono sea automática; use el código nuevo o un código de recuperación |
 | Perdí el teléfono de la verificación | Use un código de recuperación; si no los tiene, pida ayuda técnica |
-| Pagué y sigue apareciendo pendiente | La directiva debe registrar el pago; lleve el comprobante |
+| Pagué y sigue apareciendo pendiente | La directiva debe registrar el pago; envíe el comprobante por WhatsApp |
 | El mapa no carga | Revise la conexión a internet |
 | Una pantalla muestra **Reintentar** | Hubo un problema de conexión; pulse el botón |
 | Tras una actualización me pide iniciar sesión | Es normal: ingrese otra vez |
@@ -580,6 +580,6 @@ Las confirmaciones (por ejemplo, "Noticia publicada.") aparecen en la esquina su
 ## 15. Limitaciones conocidas
 
 - Algunas operaciones existen en el servidor pero aún **no tienen pantalla**: crear sectores, anular un egreso y anular o crear una obligación manual. Requieren ayuda técnica (detalle en [`OBSERVACIONES.md`](OBSERVACIONES.md)).
-- La recuperación de contraseña la hace la directiva (aviso por WhatsApp o en la secretaría); no hay recuperación por correo.
+- La recuperación de contraseña la hace la directiva (aviso por WhatsApp a la directiva); no hay recuperación por correo.
 - La convocatoria por WhatsApp usa WhatsApp Web (no oficial) y depende del teléfono de la Junta.
 - Los mapas necesitan internet.
