@@ -67,4 +67,17 @@ async function crearLote({ sectorId, personaId = null, codigo = `LJA-${String(++
   return r.insertId;
 }
 
-module.exports = { generarCedula, crearPersona, crearUsuario, auth, conceptoId, crearObligacion, crearSector, crearLote };
+const COMPROBANTE_BANCARIO = Buffer.from('%PDF-1.4\nComprobante de prueba\n%%EOF');
+
+/**
+ * Llena un pago multipart (multas y otros): sus campos y el comprobante bancario, que es obligatorio salvo
+ * que se pida sin él. Los campos con valor undefined no se envían.
+ */
+function conDatosDePago(peticion, cuerpo, { comprobante = true } = {}) {
+  for (const [campo, valor] of Object.entries(cuerpo)) {
+    if (valor !== undefined) peticion.field(campo, Array.isArray(valor) ? JSON.stringify(valor) : String(valor));
+  }
+  return comprobante ? peticion.attach('archivo', COMPROBANTE_BANCARIO, 'banco.pdf') : peticion;
+}
+
+module.exports = { generarCedula, crearPersona, crearUsuario, auth, conceptoId, crearObligacion, crearSector, crearLote, conDatosDePago };

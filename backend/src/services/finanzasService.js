@@ -85,7 +85,7 @@ async function registrarTarifa(conexion, { conceptoId, valor, vigenciaDesde, vig
  * Registra el pago completo de una o varias obligaciones pendientes del mismo usuario.
  * @returns {{ pagoId: number, valorTotal: number }}
  */
-async function registrarPago(conexion, { personaId, obligacionesIds, metodo = 'TRANSFERENCIA', referencia = null, observacion = null, cuentaId, fechaPago = null }) {
+async function registrarPago(conexion, { personaId, obligacionesIds, metodo = 'TRANSFERENCIA', referencia = null, observacion = null, cuentaId, fechaPago = null, comprobanteUrl = null }) {
   const ids = [...new Set(obligacionesIds.map(Number))];
   const [obligaciones] = await conexion.query(
     'SELECT id, persona_id, valor, estado FROM obligaciones WHERE id IN (?) FOR UPDATE',
@@ -104,9 +104,9 @@ async function registrarPago(conexion, { personaId, obligacionesIds, metodo = 'T
 
   const valorTotal = redondear(obligaciones.reduce((suma, ob) => suma + Number(ob.valor), 0));
   const [pago] = await conexion.query(
-    `INSERT INTO pagos (persona_id, fecha_pago, valor_total, metodo, referencia, estado, observacion, registrado_por_cuenta_id)
-     VALUES (?, ?, ?, ?, ?, 'VIGENTE', ?, ?)`,
-    [personaId, fechaPago || new Date(), valorTotal, metodo, referencia, observacion, cuentaId]
+    `INSERT INTO pagos (persona_id, fecha_pago, valor_total, metodo, referencia, estado, observacion, registrado_por_cuenta_id, comprobante_url)
+     VALUES (?, ?, ?, ?, ?, 'VIGENTE', ?, ?, ?)`,
+    [personaId, fechaPago || new Date(), valorTotal, metodo, referencia, observacion, cuentaId, comprobanteUrl]
   );
   await conexion.query('UPDATE obligaciones SET estado = \'PAGADA\' WHERE id IN (?)', [ids]);
   await conexion.query(

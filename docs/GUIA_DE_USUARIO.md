@@ -2,8 +2,8 @@
 
 **Sistema Integrado de Gestión — Junta de Agua y Riego La Jones (Patate)**
 
-- Versión del sistema: `v1.6.0`
-- Fecha de la guía: 19 de noviembre de 2026
+- Versión del sistema: `v1.7.1` (con los ajustes de textos y del comprobante de multas de la rama `feature/textos-y-comprobante-multas`)
+- Fecha de la guía: 29 de noviembre de 2026
 - Destinatarios: socios y socias de la Junta, y la directiva
 
 ---
@@ -102,7 +102,7 @@ Las imágenes son capturas reales del sistema tomadas con **datos de prueba**: l
 
 ### ¿Olvidó su contraseña?
 
-El botón **¿Olvidó su contraseña?** explica el procedimiento: acérquese a la secretaría de la Junta o comuníquese con la directiva. Por seguridad, la contraseña temporal nueva se entrega en persona.
+El botón **¿Olvidó su contraseña?** explica el procedimiento: escriba al WhatsApp de la Junta (098 355 3457) para avisar, o acérquese a la secretaría los sábados de 08:00 a 12:00. La directiva le entrega una contraseña temporal.
 
 ### Cerrar sesión
 
@@ -133,7 +133,7 @@ Presenta a la Junta: quiénes somos, misión, sectores, directiva, contacto, las
 3. Cambie entre **Tarjetas** y la planilla.
 4. Para imprimir, use **Imprimir** (arriba a la derecha de la ventana). La planilla y las tarjetas se adaptan al teléfono sin necesidad de deslizar hacia los lados.
 
-El cronograma público muestra el lote y el horario, **no** el nombre ni la cédula de las personas.
+El cronograma público muestra el horario de cada turno y a quién se le entrega el agua: **todo el sector**. **No** muestra nombres ni cédulas de personas. Cada tarjeta recuerda acudir 15 minutos antes a la compuerta para recibir el agua a tiempo. Una fila de días permite ver **Toda la semana** o un solo día; los días sin turnos se ven atenuados y, si elige uno, el sistema indica qué días sí recibe agua el sector.
 
 ### Comunicaciones (asambleas y mingas)
 
@@ -171,7 +171,7 @@ El enlace **Aviso de privacidad** (pie de página y pantalla de ingreso) explica
 
 ![Mi cuenta](assets/40-mi-cuenta.png)
 
-**Consideraciones:** los pagos se reciben **solo por transferencia bancaria**. La sección **Puntos de Pago Autorizados** muestra la cuenta de la Junta y dónde entregar el comprobante (la sede, los sábados de 08:00 a 12:00). La directiva registra el pago; si ya pagó y aún aparece pendiente, entregue o envíe el comprobante a la Junta.
+**Consideraciones:** los pagos se reciben **por transferencia o depósito bancario**, nunca en efectivo. La sección **Puntos de Pago Autorizados** muestra la cuenta de la Junta y dónde entregar el comprobante (la sede, los sábados de 08:00 a 12:00). La directiva registra el pago; si ya pagó y aún aparece pendiente, entregue o envíe el comprobante a la Junta.
 
 ### Ver mis lotes y turnos
 
@@ -367,14 +367,14 @@ Use **Tabla** o **Calendario semanal**, filtre por sector, día o texto, y use l
 1. Vaya a **Cobros y pagos → Cobrar** (o **Registrar cobro** en el Resumen).
 2. Busque al usuario por apellido, nombre o cédula (al menos 2 caracteres) y elíjalo.
 3. Elija la pestaña **Agua anual** o **Multas y otros** y marque las obligaciones a pagar.
-4. En **Caja**, elija la forma de pago (**Transferencia** o **Depósito**) y escriba el **Número de referencia** de la transacción; la observación es opcional.
+4. En **Caja**, elija la forma de pago (**Transferencia** o **Depósito**), escriba el **Número de referencia** de la transacción y **adjunte el comprobante bancario** (PDF, JPG o PNG, hasta 10 MB). Sin la referencia o sin el comprobante, el botón **Registrar pago** queda bloqueado y el sistema indica qué falta; la observación es opcional.
 5. Pulse **Registrar pago** y confirme.
 
 **Resultado:** el recibo (`REC-…` o `REC-AGUA-…`) con **Descargar PDF**; puede **Seguir cobrando a este usuario** o **Cobrar a otro usuario**.
 
 ![Cobrar](assets/20-cobrar.png)
 
-**Consideraciones:** la caja **no acepta efectivo**; cada pago necesita la referencia bancaria. Un pago equivocado se anula desde el historial (sección 8.8).
+**Consideraciones:** la caja **no acepta efectivo**; cada pago necesita la referencia bancaria y el comprobante del banco, tanto en el agua anual como en las multas. Un pago equivocado se anula desde el historial (sección 8.8).
 
 #### Registrar un egreso
 
@@ -497,7 +497,7 @@ Si el servicio de WhatsApp no está instalado o se detuvo, el panel lo indica y 
 | Superficie | Obligatoria, en m² |
 | Importes | Mayores que cero, máximo dos decimales |
 | Archivos | PDF, JPG o PNG, hasta 10 MB (imágenes de noticias: JPG o PNG) |
-| Pagos | Solo Transferencia o Depósito, con número de referencia |
+| Pagos | Solo Transferencia o Depósito, con número de referencia y comprobante bancario (PDF, JPG o PNG, hasta 10 MB) |
 
 ## 10. Mensajes del sistema
 
@@ -528,7 +528,7 @@ Las confirmaciones (por ejemplo, "Noticia publicada.") aparecen en la esquina su
 
 ## 12. Preguntas frecuentes
 
-**¿Puedo pagar en efectivo?** No. Se paga por transferencia bancaria a la cuenta que aparece en Mi cuenta; la directiva registra el pago con el número de referencia.
+**¿Puedo pagar en efectivo?** No. Se paga por transferencia o depósito bancario en la cuenta que aparece en Mi cuenta; luego entregue o envíe el comprobante a la Junta y la directiva registra el pago con el número de referencia.
 
 **¿Cómo se calcula el pago anual de agua?** Valor por hectárea de la tarifa vigente × hectáreas de cada lote (m² ÷ 10.000), redondeado al centavo.
 
@@ -568,6 +568,6 @@ Las confirmaciones (por ejemplo, "Noticia publicada.") aparecen en la esquina su
 ## 15. Limitaciones conocidas
 
 - Algunas operaciones existen en el servidor pero aún **no tienen pantalla**: crear sectores, anular un egreso y anular o crear una obligación manual. Requieren ayuda técnica (detalle en [`OBSERVACIONES.md`](OBSERVACIONES.md)).
-- La recuperación de contraseña es presencial; no hay recuperación por correo.
+- La recuperación de contraseña la hace la directiva (aviso por WhatsApp o en la secretaría); no hay recuperación por correo.
 - La convocatoria por WhatsApp usa WhatsApp Web (no oficial) y depende del teléfono de la Junta.
 - Los mapas necesitan internet.

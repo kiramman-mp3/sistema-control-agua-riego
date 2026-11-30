@@ -30,7 +30,7 @@ test.describe('lectura pública (datos sembrados: 8 noticias)', () => {
       'Minga de limpieza del canal matriz antes del verano',
       'Rendición de cuentas: fecha y lugar de la asamblea',
       'Nuevos turnos de riego para la temporada seca',
-      'Pago anual de agua: cómo cancelar por transferencia o en secretaría',
+      'Pago anual de agua: cómo cancelar por transferencia o depósito',
       'Reparación de la compuerta de El Tambo'
     ]);
 

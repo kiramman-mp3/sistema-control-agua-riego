@@ -5,7 +5,7 @@ const fs = require('node:fs/promises');
 const request = require('supertest');
 const app = require('../../src/app');
 const db = require('../../src/config/db');
-const { crearUsuario, auth, crearObligacion } = require('../helpers/fixtures');
+const { crearUsuario, auth, crearObligacion, conDatosDePago } = require('../helpers/fixtures');
 const { rutaSegura, nombreDesdeUrl } = require('../../src/services/documentStorage');
 
 let admin, titular, vecino, pagoId;
@@ -18,8 +18,8 @@ before(async () => {
   titular = await crearUsuario();
   vecino = await crearUsuario();
   const ob = await crearObligacion({ personaId: titular.personaId });
-  const res = await request(app).post('/api/financiero/pagos').set(auth(admin))
-    .send({ persona_id: titular.personaId, obligacionesIds: [ob], metodo: 'DEPOSITO', referencia: 'DEP-123' });
+  const res = await conDatosDePago(request(app).post('/api/financiero/pagos').set(auth(admin)),
+    { persona_id: titular.personaId, obligacionesIds: [ob], metodo: 'DEPOSITO', referencia: 'DEP-123' });
   assert.equal(res.status, 201);
   pagoId = res.body.pagoId;
 });
@@ -28,12 +28,37 @@ after(closeDatabase);
 test('rechaza efectivo, otros métodos y método ausente sin cobrar obligaciones', async () => {
   const ob = await crearObligacion({ personaId: titular.personaId, mes: 2 });
   for (const metodo of ['EFECTIVO', 'OTRO', undefined]) {
-    const res = await request(app).post('/api/financiero/pagos').set(auth(admin))
-      .send({ persona_id: titular.personaId, obligacionesIds: [ob], metodo, referencia: '123' });
+    const res = await conDatosDePago(request(app).post('/api/financiero/pagos').set(auth(admin)),
+      { persona_id: titular.personaId, obligacionesIds: [ob], metodo, referencia: '123' });
     assert.equal(res.status, 400);
   }
   const [[obligacion]] = await db.query('SELECT estado FROM obligaciones WHERE id = ?', [ob]);
   assert.equal(obligacion.estado, 'PENDIENTE');
+});
+
+test('el pago de multas exige el comprobante bancario y lo guarda con el pago', async () => {
+  const ob = await crearObligacion({ personaId: titular.personaId, mes: 3 });
+  const cuerpo = { persona_id: titular.personaId, obligacionesIds: [ob], metodo: 'TRANSFERENCIA', referencia: 'TRF-777' };
+  const sin = await conDatosDePago(request(app).post('/api/financiero/pagos').set(auth(admin)), cuerpo, { comprobante: false });
+  assert.equal(sin.status, 400);
+  assert.match(sin.body.message, /comprobante bancario/i);
+  const [[pendiente]] = await db.query('SELECT estado FROM obligaciones WHERE id = ?', [ob]);
+  assert.equal(pendiente.estado, 'PENDIENTE', 'sin comprobante no se cobra nada');
+
+  const con = await conDatosDePago(request(app).post('/api/financiero/pagos').set(auth(admin)), cuerpo);
+  assert.equal(con.status, 201, JSON.stringify(con.body));
+  const [[pago]] = await db.query('SELECT comprobante_url FROM pagos WHERE id = ?', [con.body.pagoId]);
+  assert.ok(pago.comprobante_url.startsWith('/uploads/documentos/pago_comprobante_'));
+  const descarga = await request(app).get(`/api/financiero/pagos/${con.body.pagoId}/comprobante`).set(auth(titular));
+  assert.equal(descarga.status, 200);
+});
+
+test('si el cobro falla, el comprobante recién subido se elimina', async () => {
+  const antes = (await fs.readdir(process.env.UPLOADS_DIR, { recursive: true })).length;
+  const res = await conDatosDePago(request(app).post('/api/financiero/pagos').set(auth(admin)),
+    { persona_id: titular.personaId, obligacionesIds: [999999], metodo: 'TRANSFERENCIA', referencia: 'TRF-1' });
+  assert.equal(res.status, 400);
+  assert.equal((await fs.readdir(process.env.UPLOADS_DIR, { recursive: true })).length, antes);
 });
 
 test('la carga requiere administrador y un pago existente', async () => {

@@ -160,7 +160,7 @@ test.describe('pago anual de agua', () => {
     const emitidasAntes = Number(resumenAntes.match(/(\d+) ·/)[1]);
 
     await boton.click();
-    await expect(dialogo(page)).toContainText('Vencen el 31 de diciembre');
+    await expect(dialogo(page)).toContainText('sin recargo hasta el 31 de marzo');
     await dialogo(page).getByRole('button', { name: `Emitir ${cantidad} obligaciones` }).click();
     await expect(page.getByText('Año al día')).toBeVisible();
     await expect(page.locator('.summary__row', { hasText: 'Obligaciones emitidas' })).toContainText(`${emitidasAntes + cantidad} ·`);
@@ -230,7 +230,7 @@ test.describe('historial', () => {
     await expect(fila.locator('input[type=file]')).toHaveCount(1);
   });
 
-  test('el comprobante bancario de un pago de multas se adjunta en caja y queda en el historial', async ({ page }) => {
+  test('el comprobante bancario de un pago de multas es obligatorio, se adjunta en caja y queda en el historial', async ({ page }) => {
     const { usuario } = credenciales();
     await page.goto('/admin/cobros/cobrar');
     await page.getByLabel('Buscar usuario').fill(usuario.cedula);
@@ -239,18 +239,21 @@ test.describe('historial', () => {
     await page.getByLabel(`Seleccionar todo ${fechaEcuador(0).slice(0, 4)}`).check();
     await page.getByRole('radio', { name: 'Transferencia' }).click();
     await page.getByLabel('Número de referencia').fill(`E2E-BANCO-${Date.now()}`);
+
+    // Sin comprobante no se puede registrar; un archivo que no es PDF ni imagen se rechaza y un PDF se acepta.
+    await expect(page.getByRole('button', { name: 'Registrar pago' })).toBeDisabled();
+    const archivo = page.locator('#cobro-comprobante');
+    await archivo.setInputFiles(fixture('no-es-pdf.txt'));
+    await expect(aviso(page, 'Seleccione un PDF, JPG o PNG')).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Registrar pago' })).toBeDisabled();
+    await archivo.setInputFiles(fixture('documento-firmado.pdf'));
     await page.getByRole('button', { name: 'Registrar pago' }).click();
     await dialogo(page).getByRole('button', { name: 'Registrar pago' }).click();
     const titulo = page.locator('strong', { hasText: /Pago .+ registrado/ });
     await expect(titulo).toBeVisible();
     const numero = (await titulo.innerText()).match(/REC-[\w-]+/)[0];
 
-    // Un archivo que no es PDF ni imagen se rechaza; un PDF se adjunta y se puede descargar.
-    const archivo = page.locator('input[type=file]');
-    await archivo.setInputFiles(fixture('no-es-pdf.txt'));
-    await expect(aviso(page, 'Seleccione un PDF, JPG o PNG')).toBeVisible();
-    await archivo.setInputFiles(fixture('documento-firmado.pdf'));
-    await expect(aviso(page, 'Comprobante bancario guardado.')).toBeVisible();
+    // El comprobante quedó guardado con el pago y se puede descargar.
     const [bajada] = await Promise.all([
       page.waitForEvent('download'),
       page.getByRole('button', { name: 'Descargar comprobante bancario' }).click()
@@ -265,6 +268,11 @@ test.describe('historial', () => {
     await expect(fila).toHaveCount(1);
     await expect(fila.getByRole('button', { name: 'Descargar comprobante bancario' })).toBeVisible();
     await expect(fila.getByRole('button', { name: 'Reemplazar comprobante bancario' })).toBeVisible();
+
+    // Reemplazarlo pide confirmación y deja el rastro de la modificación en la auditoría.
+    await fila.locator('input[type=file]').setInputFiles(fixture('imagen.png'));
+    await dialogo(page).getByRole('button', { name: 'Reemplazar' }).click();
+    await expect(aviso(page, 'Comprobante bancario guardado.')).toBeVisible();
   });
 
   test('ingresos y egresos resume el año por mes y detalla los movimientos', async ({ page }) => {

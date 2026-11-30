@@ -1,7 +1,7 @@
 const fs = require('fs');
 const { test, expect } = require('@playwright/test');
 const { ARCHIVO_CREDENCIALES } = require('../entorno');
-const { dialogo } = require('./ayudas');
+const { dialogo, fixture } = require('./ayudas');
 
 // Los tres flujos comparten estado (la multa que nace en el primero se cobra en el segundo y se
 // libera en el tercero), así que corren en orden y se detienen al primer fallo.
@@ -79,6 +79,9 @@ test('el cobro en caja registra el pago y deja al usuario sin la multa pendiente
   await expect(page.getByRole('button', { name: 'Registrar pago' })).toBeDisabled();
   await page.getByRole('radio', { name: 'Transferencia' }).click();
   await page.getByLabel('Número de referencia').fill(REFERENCIA);
+  // Sin el comprobante bancario tampoco se puede registrar: también es obligatorio en las multas.
+  await expect(page.getByRole('button', { name: 'Registrar pago' })).toBeDisabled();
+  await page.locator('#cobro-comprobante').setInputFiles(fixture('imagen.png'));
   await page.getByRole('button', { name: 'Registrar pago' }).click();
   await dialogo(page).getByRole('button', { name: 'Registrar pago' }).click();
   await expect(page.locator('strong', { hasText: /Pago .+ registrado/ })).toBeVisible();

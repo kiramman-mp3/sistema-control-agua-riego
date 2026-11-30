@@ -5,7 +5,7 @@ const request = require('supertest');
 const app = require('../../src/app');
 const db = require('../../src/config/db');
 const { hoy } = require('../../src/shared/dates');
-const { crearUsuario, auth, crearSector, crearLote, conceptoId, crearObligacion } = require('../helpers/fixtures');
+const { crearUsuario, auth, crearSector, crearLote, conceptoId, crearObligacion, conDatosDePago } = require('../helpers/fixtures');
 
 const ANIO = Number(hoy().slice(0, 4));
 const MES = Number(hoy().slice(5, 7));
@@ -158,8 +158,8 @@ test('lo ya cobrado en caja no se modifica desde el histórico', async () => {
     "INSERT INTO obligaciones (persona_id, concepto_id, periodo_anio, periodo_mes, fecha_emision, valor, origen, estado) VALUES (?, ?, NULL, NULL, CURDATE(), 12, 'MANUAL', 'PENDIENTE')",
     [otro.personaId, await conceptoId('AGUA_ANTERIOR')]
   );
-  const pago = await request(app).post('/api/financiero/pagos').set(auth(tesorero))
-    .send({ persona_id: otro.personaId, obligacionesIds: [insertId], metodo: 'TRANSFERENCIA', referencia: 'TRF-ANT-1' });
+  const pago = await conDatosDePago(request(app).post('/api/financiero/pagos').set(auth(tesorero)),
+    { persona_id: otro.personaId, obligacionesIds: [insertId], metodo: 'TRANSFERENCIA', referencia: 'TRF-ANT-1' });
   assert.equal(pago.status, 201, JSON.stringify(pago.body));
   const intento = await guardar(otro.personaId, { agua_anterior: 20 });
   assert.equal(intento.status, 409);
@@ -237,8 +237,8 @@ test('los deudores muestran el año en curso desglosado, los años anteriores ju
 test('el deudor sale del reporte cuando paga todo, y el pago de años anteriores se cobra en caja', async () => {
   const pendientes = (await request(app).get(`/api/financiero/obligaciones?persona_id=${socio.personaId}&estado=PENDIENTE`).set(auth(tesorero))).body.data;
   const ids = pendientes.map((o) => o.id);
-  const pago = await request(app).post('/api/financiero/pagos').set(auth(tesorero))
-    .send({ persona_id: socio.personaId, obligacionesIds: ids, metodo: 'DEPOSITO', referencia: 'DEP-HIST-1' });
+  const pago = await conDatosDePago(request(app).post('/api/financiero/pagos').set(auth(tesorero)),
+    { persona_id: socio.personaId, obligacionesIds: ids, metodo: 'DEPOSITO', referencia: 'DEP-HIST-1' });
   assert.equal(pago.status, 201, JSON.stringify(pago.body));
   const rosa = (await deudores()).body.data.deudores.find((d) => d.persona_id === socio.personaId);
   assert.equal(rosa.total_multas, 0);
