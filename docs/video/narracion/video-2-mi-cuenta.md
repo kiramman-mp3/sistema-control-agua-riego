@@ -110,7 +110,7 @@ Pulse «Ver mis lotes». Aquí está cada uno de sus terrenos.
 
 [pausa]
 
-Cada lote muestra su código, el sector, la superficie y una referencia para ubicarlo. La superficie es la que se usa para calcular el agua.
+Cada lote muestra su código, el sector, la superficie y una referencia para ubicarlo. La superficie de su lote se utiliza para calcular el valor a pagar por el año de servicio del agua.
 
 [pausa]
 

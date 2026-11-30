@@ -232,7 +232,7 @@ DIRECTIVA (Administrador / Tesorero)  →  menú lateral "Gestión"
 | En pantalla | Narración |
 |---|---|
 | Pulsar **Ver mis lotes**. Aparece **Mis lotes** con la tarjeta de cada lote. | "Pulse **Ver mis lotes**. Aquí está cada uno de sus terrenos." |
-| Resaltar **Código**, **Sector**, **Superficie**, **Referencia**. | "Con su código, el sector, la **superficie**, que es la que se usa para calcular el agua, y una referencia para ubicarlo." |
+| Resaltar **Código**, **Sector**, **Superficie**, **Referencia**. | "Con su código, el sector, la **superficie** y una referencia para ubicarlo. **La superficie de su lote se utiliza para calcular el valor a pagar por el año de servicio del agua.**" |
 | Pulsar **Ver en Google Maps**. | "El botón **Ver en Google Maps** le muestra dónde está en el mapa." |
 | Resaltar **Turnos de riego** del lote. | "Y aquí, los **días y horas de riego de su sector**. Si algo de esto está mal, avise por WhatsApp a la directiva para corregirlo." |
 
