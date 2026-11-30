@@ -1,6 +1,6 @@
 # Inventario funcional
 
-Inventario de las funcionalidades del Sistema Integrado de Gestión de la Junta de Agua y Riego La Jones, versión `v1.7.4` (2026-11-30). Se construyó revisando las rutas y pantallas del frontend, los endpoints y reglas del backend y la base de datos, y se comprobó en el navegador con las cuentas de prueba. La guía para las personas usuarias está en [`GUIA_DE_USUARIO.md`](GUIA_DE_USUARIO.md); las inconsistencias, en [`OBSERVACIONES.md`](OBSERVACIONES.md).
+Inventario de las funcionalidades del Sistema Integrado de Gestión de la Junta de Agua y Riego La Jones, versión `v1.7.5` (2026-11-30). Se construyó revisando las rutas y pantallas del frontend, los endpoints y reglas del backend y la base de datos, y se comprobó en el navegador con las cuentas de prueba. La guía para las personas usuarias está en [`GUIA_DE_USUARIO.md`](GUIA_DE_USUARIO.md); las inconsistencias, en [`OBSERVACIONES.md`](OBSERVACIONES.md).
 
 ## Roles
 
@@ -23,7 +23,7 @@ Inventario de las funcionalidades del Sistema Integrado de Gestión de la Junta 
 |---|---|---|---|---|---|
 | Iniciar sesión | Todos con cuenta | `/login` | Cédula, contraseña, "Recordar mi sesión" | ADMIN va a `/admin`, USUARIO a `/mi-cuenta`. Mensaje único ante error. Bloqueo de 15 min tras 5 fallos en 15 min desde la misma red | Operativa |
 | Cambiar contraseña temporal | Todos con cuenta | `/login` (automático en el primer ingreso) | Contraseña temporal, nueva (2 veces) | Mínimo 10 caracteres, letras y números, sin la cédula, no común | Operativa |
-| Recuperar contraseña | Todos | `/login` → "¿Olvidó su contraseña?" | — | Indica acudir a la secretaría; la directiva genera una temporal | Operativa (presencial) |
+| Recuperar contraseña | Todos | `/login` → "¿Olvidó su contraseña?" | — | Indica escribir por WhatsApp a la directiva; la directiva genera una temporal | Operativa (por WhatsApp) |
 | Cerrar sesión | Todos con cuenta | Botón "Cerrar Sesión" | — | Cierra la sesión en todos los dispositivos | Operativa |
 
 ## 2. Portal público

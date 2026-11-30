@@ -2,7 +2,7 @@
 
 **Sistema Integrado de Gestión — Junta de Agua y Riego "La Jones" (Patate)**
 
-Basado en la versión `v1.7.4` del sistema (revisión del código y de las pantallas, 29 de noviembre de 2026).
+Basado en la versión `v1.7.5` del sistema (revisión del código y de las pantallas, 29 de noviembre de 2026).
 
 Archivos de la serie:
 
@@ -225,7 +225,7 @@ DIRECTIVA (Administrador / Tesorero)  →  menú lateral "Gestión"
 |---|---|
 | Resaltar el bloque **Puntos de Pago Autorizados**: cuenta de ahorros de la Cooperativa OSCUS a nombre de la Junta de Agua La Jones. | "Los pagos se hacen por **transferencia o depósito bancario**. Los datos de la cuenta de la Junta están aquí, a nombre de la **Junta de Agua La Jones**. Anótelos con calma." |
 | Resaltar *"Envío del comprobante: por WhatsApp a la directiva, al 098 355 3457"*. | "Después de transferir, **envíe el comprobante por WhatsApp a la directiva**. La directiva **registra su pago** y le da su recibo." |
-| Texto en pantalla: "No se paga en efectivo". | "Recuerde: **no se recibe efectivo**. Y si usted ya pagó y todavía le aparece pendiente, es porque falta que la directiva registre su pago. Lleve su comprobante." |
+| Texto en pantalla: "No se paga en efectivo". | "Recuerde: **no se recibe efectivo**. Y si usted ya pagó y todavía le aparece pendiente, es porque falta que la directiva registre su pago. Envíe su comprobante por WhatsApp." |
 
 ### Escena 2.5 — Mis lotes (5:15 – 5:50)
 
@@ -234,7 +234,7 @@ DIRECTIVA (Administrador / Tesorero)  →  menú lateral "Gestión"
 | Pulsar **Ver mis lotes**. Aparece **Mis lotes** con la tarjeta de cada lote. | "Pulse **Ver mis lotes**. Aquí está cada uno de sus terrenos." |
 | Resaltar **Código**, **Sector**, **Superficie**, **Referencia**. | "Con su código, el sector, la **superficie**, que es la que se usa para calcular el agua, y una referencia para ubicarlo." |
 | Pulsar **Ver en Google Maps**. | "El botón **Ver en Google Maps** le muestra dónde está en el mapa." |
-| Resaltar **Turnos de riego** del lote. | "Y aquí, los **días y horas de riego de su sector**. Si algo de esto está mal, avise en la secretaría para corregirlo." |
+| Resaltar **Turnos de riego** del lote. | "Y aquí, los **días y horas de riego de su sector**. Si algo de esto está mal, avise por WhatsApp a la directiva para corregirlo." |
 
 ### Escena 2.6 — Cerrar sesión (5:50 – 6:00)
 
@@ -549,13 +549,13 @@ DIRECTIVA (Administrador / Tesorero)  →  menú lateral "Gestión"
 
 | Pregunta | Respuesta corta |
 |---|---|
-| ¿Puedo pagar en efectivo? | No. Se paga por transferencia o depósito bancario; luego lleve el comprobante a la Junta. |
+| ¿Puedo pagar en efectivo? | No. Se paga por transferencia o depósito bancario; luego envíe el comprobante por WhatsApp a la directiva. |
 | ¿Cómo se calcula el agua? | Valor por hectárea de la tarifa vigente × las hectáreas de su lote (10.000 m² = 1 ha). |
 | ¿Qué pasa si vendo mi lote? | Las cuotas pendientes pasan al nuevo dueño; lo ya pagado queda en su historial. |
 | ¿Cuándo me ponen una multa? | Al finalizar una asamblea o minga, si usted estuvo **ausente** sin justificar y el evento tenía multa. |
 | ¿Hay recargo? | Sí: 10 % **una sola vez** si el agua se paga después del 31 de marzo. |
 | ¿Dónde veo el acta? | En **Comunicaciones → Ver Acta Firmada**, con la sesión iniciada. |
-| Pagué y sigue pendiente | Falta que la directiva registre su pago. Lleve su comprobante. |
+| Pagué y sigue pendiente | Falta que la directiva registre su pago. Envíe su comprobante por WhatsApp. |
 | Olvidé mi contraseña | Escriba por WhatsApp a la directiva (098 355 3457): le da una temporal. |
 | Mi sesión se cerró en todos lados | Es normal: **Cerrar Sesión** cierra la cuenta en todos los aparatos. |
 
