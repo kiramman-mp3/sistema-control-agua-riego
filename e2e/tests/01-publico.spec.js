@@ -54,7 +54,7 @@ test('el tablón de eventos lista asambleas con su multa y la convocatoria ofici
 test('el inicio muestra quiénes somos, la misión, los sectores, la directiva y el contacto', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByRole('heading', { level: 1 })).toContainText('La Jones');
-  for (const titulo of ['Quiénes somos', 'Nuestra misión', 'Sectores y Distribución de Agua', 'Órganos de Dirección', 'Contacto y atención']) {
+  for (const titulo of ['Quiénes somos', 'Nuestra misión', 'Sectores y Distribución de Agua', 'Órganos de Dirección', 'Contacto']) {
     await expect(page.getByRole('heading', { name: titulo })).toBeVisible();
   }
   await expect(page.getByText(/\d+ lotes/).first()).toBeVisible();

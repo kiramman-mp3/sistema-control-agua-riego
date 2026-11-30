@@ -11,11 +11,7 @@ import { FechaLocalPipe } from '../../shared/pipes/fecha-local.pipe';
 import { CurvasNivelComponent } from '../../shared/ui/curvas-nivel.component';
 import { PaginadorComponent } from '../../shared/ui/paginador.component';
 import { iniciales } from '../../core/utils/personas';
-import {
-  ATENCION_JUNTA,
-  CUENTA_BANCARIA_JUNTA,
-  SEDE_JUNTA,
-} from '../inicio/informacion-junta.data';
+import { CUENTA_BANCARIA_JUNTA, TELEFONO_JUNTA } from '../inicio/informacion-junta.data';
 
 interface UsuarioResultado {
   cedula: string;
@@ -36,10 +32,9 @@ interface UsuarioResultado {
 })
 export class MiCuentaComponent implements OnInit {
   readonly iniciales = iniciales;
-  /** Datos de pago (supuestos, ver informacion-junta.data.ts) y horario de atención de la sede. */
+  /** Cuenta de la Junta y WhatsApp de la directiva, para enviar el comprobante (ver informacion-junta.data.ts). */
   readonly cuenta = CUENTA_BANCARIA_JUNTA;
-  readonly sede = SEDE_JUNTA;
-  readonly atencion = ATENCION_JUNTA;
+  readonly telefono = TELEFONO_JUNTA;
 
   cargando = true;
   resultado: UsuarioResultado | null = null;
