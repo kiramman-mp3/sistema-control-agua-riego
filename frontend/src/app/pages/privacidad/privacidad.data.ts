@@ -98,9 +98,9 @@ export const AVISO_PRIVACIDAD = {
       id: 'ejercer',
       titulo: 'Cómo ejercer sus derechos',
       parrafos: [
-        'Acérquese a la secretaría de la Junta y presente su solicitud. Si cree que sus derechos no fueron atendidos, puede acudir a la Superintendencia de Protección de Datos Personales.',
+        'Escriba por WhatsApp a la directiva de la Junta y presente su solicitud. Si cree que sus derechos no fueron atendidos, puede acudir a la Superintendencia de Protección de Datos Personales.',
       ],
-      enlace: { texto: 'Dirección de la sede y horario de atención', fragmento: 'contacto' },
+      enlace: { texto: 'Contacto de la Junta', fragmento: 'contacto' },
     },
     {
       id: 'cambios',

@@ -17,8 +17,8 @@ La guía no documenta estas funciones como disponibles.
 ## 2. Inconsistencias encontradas
 
 - **Corregido (2026-11-13):** el ingreso decía "Usuario o Cédula"; ahora dice **Cédula** y solo acepta 10 dígitos (también lo valida el servidor).
-- **Corregido (2026-11-13):** el horario de atención es el del pie, **sábados de 08:00 a 12:00**, también en "Mi cuenta".
-- **Corregido (2026-11-13):** "Mi cuenta" ya no ofrece "Recaudación Presencial": indica cómo pagar y dónde entregar el comprobante.
+- **Corregido (2026-11-30):** la Junta **no tiene horario de atención** ningún día; las consultas son por WhatsApp a la directiva, cualquier día. Se quitó el horario del inicio, el pie de página, el aviso de contraseña olvidada, "Mi cuenta" y el aviso de privacidad. (El 2026-11-13 se había fijado "sábados de 08:00 a 12:00": esa información era errónea.)
+- **Corregido (2026-11-13):** "Mi cuenta" ya no ofrece "Recaudación Presencial": indica cómo pagar y cómo enviar el comprobante (desde 2026-11-30, por WhatsApp a la directiva).
 - **Corregido (2026-11-29):** la Junta confirmó que se acepta **transferencia y depósito** bancario. "Mi cuenta" decía "solo por transferencia"; ahora dice "transferencia o depósito", igual que la caja.
 - **Corregido (2026-11-29):** el **comprobante bancario es obligatorio también en el cobro de multas** (antes solo en el agua anual). Sin comprobante no se registra ningún pago.
 - **Corregido (2026-11-29):** la vista previa y la confirmación del Pago anual decían "Vence el 31 de diciembre"; ahora explican la regla real: sin recargo hasta el 31 de marzo y un recargo único del 10 % desde el 1 de abril. La noticia de ejemplo de los datos de prueba se reescribió con la misma regla.

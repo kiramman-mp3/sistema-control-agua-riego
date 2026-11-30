@@ -2,7 +2,7 @@
 
 **Sistema Integrado de Gestión — Junta de Agua y Riego La Jones (Patate)**
 
-- Versión del sistema: `v1.7.2` (comprobante bancario obligatorio al cobrar multas y textos alineados con las reglas de la Junta)
+- Versión del sistema: `v1.7.3` (comprobante bancario obligatorio al cobrar multas, textos alineados con las reglas de la Junta y sin horario de atención)
 - Fecha de la guía: 29 de noviembre de 2026
 - Destinatarios: socios y socias de la Junta, y la directiva
 
@@ -102,7 +102,7 @@ Las imágenes son capturas reales del sistema tomadas con **datos de prueba**: l
 
 ### ¿Olvidó su contraseña?
 
-El botón **¿Olvidó su contraseña?** explica el procedimiento: escriba al WhatsApp de la Junta (098 355 3457) para avisar, o acérquese a la secretaría los sábados de 08:00 a 12:00. La directiva le entrega una contraseña temporal.
+El botón **¿Olvidó su contraseña?** explica el procedimiento: escriba por WhatsApp a la directiva de la Junta (098 355 3457) para avisar. La directiva le entrega una contraseña temporal. La Junta no tiene horario de atención: puede escribir cualquier día.
 
 ![Aviso de ¿Olvidó su contraseña?](assets/05-olvido-contrasena.png)
 
@@ -175,7 +175,7 @@ El enlace **Aviso de privacidad** (pie de página y pantalla de ingreso) explica
 
 ![Mi cuenta](assets/40-mi-cuenta.png)
 
-**Consideraciones:** los pagos se reciben **por transferencia o depósito bancario**, nunca en efectivo. La sección **Puntos de Pago Autorizados** muestra la cuenta de la Junta y dónde entregar el comprobante (la sede, los sábados de 08:00 a 12:00). La directiva registra el pago; si ya pagó y aún aparece pendiente, entregue o envíe el comprobante a la Junta.
+**Consideraciones:** los pagos se reciben **por transferencia o depósito bancario**, nunca en efectivo. La sección **Puntos de Pago Autorizados** muestra la cuenta de la Junta e indica que el comprobante se envía por WhatsApp a la directiva (098 355 3457). La directiva registra el pago; si ya pagó y aún aparece pendiente, envíe el comprobante por WhatsApp a la directiva.
 
 ### Ver mis lotes y turnos
 

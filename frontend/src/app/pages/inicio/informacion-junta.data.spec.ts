@@ -14,13 +14,15 @@ describe('Información de la Junta', () => {
     directiva.forEach((m) => expect(m.nombre.trim()).not.toBe(''));
   });
 
-  it('da la dirección de la sede, el teléfono y el correo de la Junta', () => {
+  it('da la dirección de la sede, el WhatsApp y el correo de la Junta, sin horario de atención', () => {
     const contacto = Object.fromEntries(
       INFORMACION_JUNTA.contacto.map((c) => [c.etiqueta, c.valor]),
     );
     expect(contacto['Dirección de la sede']).toBe('Complejo PROMACERO, Sector La Merced');
-    expect(contacto['Teléfono']).toBe('098 355 3457');
+    expect(contacto['WhatsApp de la directiva']).toBe('098 355 3457');
     expect(contacto['Correo']).toBe('juntalajones@gmail.com');
+    expect(Object.keys(contacto)).not.toContain('Atención');
+    expect(JSON.stringify(INFORMACION_JUNTA)).not.toMatch(/sábados|08:00|horario/i);
   });
 
   it('no publica números de cédula de la directiva', () => {

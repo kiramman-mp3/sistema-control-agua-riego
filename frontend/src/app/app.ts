@@ -7,7 +7,6 @@ import { NotificationService } from './core/services/notification.service';
 import { ToastContainerComponent } from './shared/toast-container/toast-container.component';
 import { DialogContainerComponent } from './shared/dialog-container/dialog-container.component';
 import {
-  ATENCION_JUNTA,
   CORREO_JUNTA,
   SEDE_JUNTA,
   TELEFONO_JUNTA,
@@ -29,7 +28,6 @@ import {
 export class App {
   title = 'Junta de Agua La Jones';
   readonly sede = SEDE_JUNTA;
-  readonly atencion = ATENCION_JUNTA;
   readonly telefono = TELEFONO_JUNTA;
   readonly correo = CORREO_JUNTA;
   menuAbierto = false;

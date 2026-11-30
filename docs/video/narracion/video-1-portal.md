@@ -46,9 +46,9 @@ Más abajo está quiénes somos, nuestra misión y quiénes forman la directiva.
 
 [pausa]
 
-Y aquí, dónde y cuándo atendemos. Atendemos los sábados, de ocho de la mañana a doce del día, en el Complejo Promacero, sector La Merced.
+Y aquí, cómo comunicarse con nosotros. Está la dirección de la sede, en el Complejo Promacero, sector La Merced.
 
-Aquí también están el teléfono y el correo de la Junta.
+También están el WhatsApp de la directiva y el correo de la Junta. Las consultas se hacen por WhatsApp, cualquier día.
 
 ## Escena 1.5 — El cronograma de riego (2:30)
 
