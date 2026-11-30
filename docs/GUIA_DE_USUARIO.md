@@ -2,7 +2,7 @@
 
 **Sistema Integrado de Gestión — Junta de Agua y Riego La Jones (Patate)**
 
-- Versión del sistema: `v1.7.3` (comprobante bancario obligatorio al cobrar multas, textos alineados con las reglas de la Junta y sin horario de atención)
+- Versión del sistema: `v1.7.4` (comprobante bancario obligatorio al cobrar multas, textos alineados con las reglas de la Junta, sin horario de atención y cada página nueva se abre desde arriba)
 - Fecha de la guía: 29 de noviembre de 2026
 - Destinatarios: socios y socias de la Junta, y la directiva
 

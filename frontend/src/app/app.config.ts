@@ -12,7 +12,9 @@ export const appConfig: ApplicationConfig = {
     provideRouter(
       routes,
       withComponentInputBinding(),
-      withInMemoryScrolling({ anchorScrolling: 'enabled' }),
+      // Al cambiar de página se vuelve arriba; con «atrás/adelante» se recupera la posición
+      // anterior; los enlaces con #ancla siguen desplazando hasta su sección.
+      withInMemoryScrolling({ scrollPositionRestoration: 'enabled', anchorScrolling: 'enabled' }),
     ),
     provideHttpClient(withFetch(), withInterceptors([erroresInterceptor, authInterceptor])),
   ],
