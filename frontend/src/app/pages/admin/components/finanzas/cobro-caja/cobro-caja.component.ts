@@ -259,7 +259,7 @@ export class CobroCajaComponent {
   readonly bloqueo = computed(() => {
     if (!this.cantidadSeleccionada()) return 'Seleccione al menos una obligación.';
     if (!this.referencia().trim()) return 'Ingrese el número de referencia.';
-    if (this.pestana() === 'AGUA' && !this.comprobanteArchivo()) {
+    if (!this.comprobanteArchivo()) {
       return 'Adjunte el comprobante bancario para poder registrar el pago.';
     }
     return '';
@@ -471,11 +471,10 @@ export class CobroCajaComponent {
     });
     if (!confirmado || this.procesando()) return;
     const comprobanteBancario = this.comprobanteArchivo();
-    if (anual && !comprobanteBancario) return;
-    const peticion: Observable<PagoRegistrado> =
-      anual && comprobanteBancario
-        ? this.finanzas.registrarPagoAnualAgua(datos, comprobanteBancario)
-        : this.finanzas.registrarPago(datos);
+    if (!comprobanteBancario) return;
+    const peticion: Observable<PagoRegistrado> = anual
+      ? this.finanzas.registrarPagoAnualAgua(datos, comprobanteBancario)
+      : this.finanzas.registrarPago(datos, comprobanteBancario);
 
     this.procesando.set(true);
     peticion.subscribe({

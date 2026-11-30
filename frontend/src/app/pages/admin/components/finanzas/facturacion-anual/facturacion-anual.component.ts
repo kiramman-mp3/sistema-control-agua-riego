@@ -143,7 +143,7 @@ export class FacturacionAnualComponent {
     if (!previa || !previa.generadas || this.emitiendo()) return;
     const confirmado = await this.dialog.confirmar({
       titulo: `Emitir el pago anual de agua ${previa.anio}`,
-      mensaje: `Se emitirán ${previa.generadas} obligaciones por ${previa.hectareas} ha a ${formatearDinero(previa.valorHectarea)} por hectárea (total ${formatearDinero(previa.total)}). Vencen el 31 de diciembre de ${previa.anio}.`,
+      mensaje: `Se emitirán ${previa.generadas} obligaciones por ${previa.hectareas} ha a ${formatearDinero(previa.valorHectarea)} por hectárea (total ${formatearDinero(previa.total)}). Se pagan sin recargo hasta el 31 de marzo de ${previa.anio}; desde el 1 de abril llevan un recargo único del 10 %.`,
       textoConfirmar: `Emitir ${previa.generadas} obligaciones`,
       tipo: 'WARNING',
     });

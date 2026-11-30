@@ -90,8 +90,20 @@ export class FinanzasService {
     });
   }
 
-  registrarPago(pago: NuevoPago): Observable<PagoRegistrado> {
-    return this.http.post<PagoRegistrado>(`${this.url}/pagos`, pago);
+  /** Registra el pago de multas y otros rubros (solo transferencia o depósito) con su comprobante bancario. */
+  registrarPago(pago: NuevoPago, comprobante: File): Observable<PagoRegistrado> {
+    return this.http.post<PagoRegistrado>(`${this.url}/pagos`, this.datosDePago(pago, comprobante));
+  }
+
+  private datosDePago(payload: NuevoPago, comprobante: File): FormData {
+    const datos = new FormData();
+    datos.append('persona_id', String(payload.persona_id));
+    datos.append('obligacionesIds', JSON.stringify(payload.obligacionesIds));
+    datos.append('metodo', payload.metodo);
+    datos.append('referencia', payload.referencia ?? '');
+    if (payload.observacion) datos.append('observacion', payload.observacion);
+    datos.append('archivo', comprobante);
+    return datos;
   }
 
   private rutaComprobante(tipo: TipoRecibo, id: number): string {
@@ -273,14 +285,10 @@ export class FinanzasService {
 
   /** Registra el pago de obligaciones anuales de agua (solo transferencia o depósito) con su comprobante bancario. */
   registrarPagoAnualAgua(payload: NuevoPago, comprobante: File): Observable<PagoRegistrado> {
-    const datos = new FormData();
-    datos.append('persona_id', String(payload.persona_id));
-    datos.append('obligacionesIds', JSON.stringify(payload.obligacionesIds));
-    datos.append('metodo', payload.metodo);
-    datos.append('referencia', payload.referencia ?? '');
-    if (payload.observacion) datos.append('observacion', payload.observacion);
-    datos.append('archivo', comprobante);
-    return this.http.post<PagoRegistrado>(`${this.url}/agua-anual/pagos`, datos);
+    return this.http.post<PagoRegistrado>(
+      `${this.url}/agua-anual/pagos`,
+      this.datosDePago(payload, comprobante),
+    );
   }
 
   /**

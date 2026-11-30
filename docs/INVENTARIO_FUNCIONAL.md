@@ -1,6 +1,6 @@
 # Inventario funcional
 
-Inventario de las funcionalidades del Sistema Integrado de Gestión de la Junta de Agua y Riego La Jones, versión `v1.6.0` (2026-11-19). Se construyó revisando las rutas y pantallas del frontend, los endpoints y reglas del backend y la base de datos, y se comprobó en el navegador con las cuentas de prueba. La guía para las personas usuarias está en [`GUIA_DE_USUARIO.md`](GUIA_DE_USUARIO.md); las inconsistencias, en [`OBSERVACIONES.md`](OBSERVACIONES.md).
+Inventario de las funcionalidades del Sistema Integrado de Gestión de la Junta de Agua y Riego La Jones, versión `v1.7.2` (2026-11-30). Se construyó revisando las rutas y pantallas del frontend, los endpoints y reglas del backend y la base de datos, y se comprobó en el navegador con las cuentas de prueba. La guía para las personas usuarias está en [`GUIA_DE_USUARIO.md`](GUIA_DE_USUARIO.md); las inconsistencias, en [`OBSERVACIONES.md`](OBSERVACIONES.md).
 
 ## Roles
 
@@ -102,7 +102,7 @@ Inventario de las funcionalidades del Sistema Integrado de Gestión de la Junta 
 
 | Funcionalidad | Ubicación | Reglas | Estado |
 |---|---|---|---|
-| Cobrar en caja | Cobros y pagos → Cobrar | Agua anual y multas por separado; solo Transferencia o Depósito con número de referencia; recibo PDF | Operativa |
+| Cobrar en caja | Cobros y pagos → Cobrar | Agua anual y multas por separado; solo Transferencia o Depósito con número de referencia y **comprobante bancario obligatorio** en ambos; recibo PDF | Operativa |
 | Registrar egreso | Cobros y pagos → Egresos | Fecha, valor, concepto y **evidencia obligatoria** (factura, imagen o PDF hasta 10 MB); proveedor, RUC, factura y descripción opcionales. Los anteriores sin evidencia permiten adjuntarla | Operativa |
 | Caja previa al sistema | Cobros y pagos → Caja previa | Total que la Junta tenía en caja antes del sistema; suma al saldo y al historial, sin recibos ni pagos; se anula con motivo | Operativa |
 | Recargo del 10% del agua anual | Cobrar, recibos y Mi cuenta | Hasta el 31 de marzo el valor base; desde el 1 de abril un 10% único, calculado por la fecha de pago; los años anteriores siempre lo llevan | Operativa |
