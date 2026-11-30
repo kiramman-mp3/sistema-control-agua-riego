@@ -70,7 +70,7 @@ Al comparar las pantallas con la documentación aparecieron diferencias. Se acor
 | 7 | Funciones sin pantalla | Anular un egreso o una obligación, o crear sectores, no se hace desde la pantalla: el video 5 dice que se pide a soporte | Solo en el video |
 | 8 | Contacto | Horario, teléfono y correo **confirmados** | — |
 | 9 | Documentos viejos | `GUIA_DE_PRESENTACION.md` está desactualizada (habla de "comuneros" y "turno adicional"); no usarla como fuente. La Guía de usuario ya se actualizó | Guía actualizada |
-| 10 | Capturas | Las de `docs/assets/` son de la `v1.6.0` | Pendiente: tomar capturas nuevas al grabar |
+| 10 | Capturas | Las de `docs/assets/` eran de la `v1.6.0` | Renovadas el 2026-11-30, con seis nuevas |
 
 ---
 
