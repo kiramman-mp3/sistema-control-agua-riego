@@ -104,3 +104,14 @@ test('la API rechaza las consultas privadas sin sesión', async ({ request }) =>
   const salud = await request.get('/api/health');
   expect(salud.ok()).toBeTruthy();
 });
+
+test('al cambiar de página se vuelve al inicio, aunque se estuviera al final de la anterior', async ({ page }) => {
+  await page.goto('/');
+  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(500);
+
+  // El pie de página es lo único visible al final: desde ahí se pasa a otra página.
+  await page.getByRole('navigation', { name: 'Pie de página' }).getByRole('link', { name: 'Aviso de privacidad' }).click();
+  await expect(page).not.toHaveURL(/\/$/);
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+});
