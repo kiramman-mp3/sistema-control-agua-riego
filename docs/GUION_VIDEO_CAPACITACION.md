@@ -2,7 +2,7 @@
 
 **Sistema Integrado de Gestión — Junta de Agua y Riego "La Jones" (Patate)**
 
-Basado en la versión `v1.7.1` del sistema, con los ajustes de la rama `feature/textos-y-comprobante-multas` (revisión del código y de las pantallas, 29 de noviembre de 2026).
+Basado en la versión `v1.7.2` del sistema (revisión del código y de las pantallas, 29 de noviembre de 2026).
 
 Archivos de la serie:
 
