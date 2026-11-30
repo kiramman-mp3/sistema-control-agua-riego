@@ -21,15 +21,22 @@ Texto listo para la **voz sintética**. Es solo lo que se dice: lo que se ve en 
 
 ## Cómo se escriben los números y las siglas
 
-La voz sintética lee mejor lo que ya está escrito como se pronuncia. Ya está hecho en los textos, pero si agrega frases nuevas, siga estas reglas:
+La voz sintética lee mejor lo que ya está escrito como se pronuncia. Los textos ya traen así los números, los teléfonos, las horas y la mayoría de las siglas (jota pe ge, cu erre, erre u ce). Se dejaron **con su escritura normal** los nombres propios y los nombres de botones que se ven en pantalla, para que los subtítulos salgan bien. Esas palabras hay que cambiarlas **solo al generar la voz**, con el diccionario de pronunciación de la herramienta (o con un buscar y reemplazar antes de pegar el texto):
+
+| En el texto (y en los subtítulos) | Para la voz |
+|---|---|
+| PDF | pe de efe |
+| WhatsApp | guásap |
+| Google Maps | Gúgol Maps |
+
+Si agrega frases nuevas, siga estas reglas:
 
 | En pantalla | En la narración |
 |---|---|
-| PDF | pe de efe |
 | JPG / PNG | jota pe ge / pe ene ge |
 | QR | cu erre |
 | RUC | erre u ce |
-| WhatsApp | guásap |
+| PROMACERO | Promacero (en minúscula, para que no la deletree) |
 | 10 % | diez por ciento |
 | 31 de marzo | treinta y uno de marzo |
 | 08:00 a 12:00 | de ocho de la mañana a doce del día |
@@ -41,6 +48,23 @@ La voz sintética lee mejor lo que ya está escrito como se pronuncia. Ya está 
 | 10 MB | diez megas |
 
 Los números de cédula, de cuenta bancaria y de recibo **no se leen**: se dejan en pantalla.
+
+## Prueba de voz (2026-11-30)
+
+Se sintetizó cada narración con las voces en español de Windows (Microsoft Helena, es-ES), aplicando el diccionario de pronunciación y las pausas. Sirve para comprobar que el texto se lee sin errores y para estimar tiempos; **no es la voz final** y la prueba no incluye una escucha humana: antes de generar los seis videos, haga que alguien de la Junta escuche una escena con la voz elegida.
+
+| Video | Palabras | Narración con pausas | Duración planeada del video |
+|---|---|---|---|
+| 1 | 558 | 4,2 min | 5 min |
+| 2 | 677 | 5,0 min | 6 min |
+| 3 | 866 | 6,7 min | 10 min |
+| 4 | 648 | 5,4 min | 9 min |
+| 5 | 972 | 7,3 min | 12 min |
+| 6 | 397 | 3,2 min | 5 min |
+
+La narración dura menos que el video planeado a propósito: el resto es tiempo de pantalla para que se vea cada acción. Si algún clip queda más corto que su narración, agregue pausas o alargue la pantalla; no acelere la voz, porque parte del público tiene poca experiencia.
+
+Qué mirar al escuchar la prueba: cómo dice «guásap», «pe de efe» y «Promacero»; que los números de teléfono salgan separados en grupos; y que las pausas de un y dos segundos alcancen para ver lo que se explica.
 
 ## Datos de contacto confirmados (para el cierre)
 

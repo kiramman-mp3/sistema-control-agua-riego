@@ -24,7 +24,7 @@ La guía no documenta estas funciones como disponibles.
 - **Corregido (2026-11-29):** la vista previa y la confirmación del Pago anual decían "Vence el 31 de diciembre"; ahora explican la regla real: sin recargo hasta el 31 de marzo y un recargo único del 10 % desde el 1 de abril. La noticia de ejemplo de los datos de prueba se reescribió con la misma regla.
 - **Corregido (2026-11-29):** el aviso de "¿Olvidó su contraseña?" ya no dice que la temporal se entrega de forma presencial; indica el WhatsApp y el horario de la Junta.
 - **Corregido (2026-11-26):** la cuenta bancaria que muestra "Mi cuenta" ya es la real de la Junta: Cuenta de Ahorros de la Cooperativa de Ahorro y Crédito OSCUS Ltda., N° 004619599711, titular Junta de Agua La Jones, RUC 1891793800001. Está en un solo lugar, `CUENTA_BANCARIA_JUNTA` en `frontend/src/app/pages/inicio/informacion-junta.data.ts`.
-- Las capturas `docs/assets/04-inicio-de-sesion.png` y `docs/assets/40-mi-cuenta.png` se tomaron antes de este cambio y muestran los textos anteriores.
+- **Corregido (2026-11-30):** todas las capturas de `docs/assets/` se tomaron de nuevo con la versión actual y datos de prueba, y se agregaron las de olvido de contraseña, cronograma, caja previa, deudores, histórico en papel y WhatsApp.
 - El encabezado del PDF del cronograma dice "JUNTA ADMINISTRADORA DE AGUA POTABLE Y RIEGO", y el resto del sistema "Junta de Agua y Riego". Conviene unificar el nombre oficial.
 - La fecha de nacimiento del formulario de usuario se muestra en el formato del navegador (por ejemplo `mm/dd/yyyy` en un navegador en inglés); el sistema guarda la fecha correcta en cualquier caso.
 

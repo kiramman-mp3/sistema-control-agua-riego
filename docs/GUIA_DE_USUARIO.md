@@ -104,6 +104,8 @@ Las imágenes son capturas reales del sistema tomadas con **datos de prueba**: l
 
 El botón **¿Olvidó su contraseña?** explica el procedimiento: escriba al WhatsApp de la Junta (098 355 3457) para avisar, o acérquese a la secretaría los sábados de 08:00 a 12:00. La directiva le entrega una contraseña temporal.
 
+![Aviso de ¿Olvidó su contraseña?](assets/05-olvido-contrasena.png)
+
 ### Cerrar sesión
 
 Pulse **Cerrar Sesión**, arriba a la derecha. La sesión se cierra en ese equipo **y en todos los demás** donde estuviera abierta.
@@ -134,6 +136,8 @@ Presenta a la Junta: quiénes somos, misión, sectores, directiva, contacto, las
 4. Para imprimir, use **Imprimir** (arriba a la derecha de la ventana). La planilla y las tarjetas se adaptan al teléfono sin necesidad de deslizar hacia los lados.
 
 El cronograma público muestra el horario de cada turno y a quién se le entrega el agua: **todo el sector**. **No** muestra nombres ni cédulas de personas. Cada tarjeta recuerda acudir 15 minutos antes a la compuerta para recibir el agua a tiempo. Una fila de días permite ver **Toda la semana** o un solo día; los días sin turnos se ven atenuados y, si elige uno, el sistema indica qué días sí recibe agua el sector.
+
+![Cronograma de turnos de riego por sector](assets/06-cronograma-riego.png)
 
 ### Comunicaciones (asambleas y mingas)
 
@@ -203,6 +207,8 @@ Para pasar al sistema lo que cada usuario debía según los registros en papel, 
 2. **Años anteriores:** escriba un solo valor acumulado para el agua, las multas de asambleas y las multas de mingas.
 3. **Multas del año:** anótelas mes a mes, para asambleas y para mingas.
 4. Pulse **Guardar**. Puede volver a abrirlo para corregir: un campo vacío no cambia nada y un `0` quita lo pendiente. Lo que ya se cobró en caja no se modifica.
+
+![Registrar el histórico en papel](assets/32-historico-papel.png)
 
 En caja, lo anterior al año en curso aparece junto como **Años anteriores**. El dinero que ya estaba en caja se registra aparte en **Cobros y pagos → Caja previa**.
 
@@ -389,6 +395,8 @@ La lista muestra una columna **Evidencia** para ver el archivo. Los egresos ante
 
 Si la Junta ya tenía dinero en caja antes de usar el sistema (por ejemplo lo recaudado en papel durante el año), anótelo en **Cobros y pagos → Caja previa → Registrar valor** con la fecha, el valor y una descripción. Se suma al saldo de caja y al historial, pero **no crea recibos ni pagos**. Un registro equivocado se anula con motivo.
 
+![Caja previa al sistema](assets/30-caja-previa.png)
+
 ![Egresos](assets/21-egresos.png)
 
 ### 8.7 Finanzas: tarifas y pago anual de agua
@@ -445,6 +453,8 @@ En **Historial financiero → Recibos** filtre por fechas, estado (**Vigentes**,
 
 **Historial financiero → Deudores** (solo tesorería) resume cuánto se debe de agua y de multas de asambleas y mingas, y detalla por usuario: el año en curso desglosado (el agua por lote con su recargo; las multas mes a mes) y los años anteriores en un solo valor. Permite buscar, filtrar por concepto, **Imprimir** y **Descargar PDF**. El panel de Resumen enlaza a este reporte.
 
+![Deudores del agua y de las multas](assets/31-deudores.png)
+
 ### 8.9 Gestión interna, noticias y seguridad de la cuenta
 
 #### Auditoría
@@ -479,6 +489,8 @@ En **Historial financiero → Recibos** filtre por fechas, estado (**Vigentes**,
 4. **Desvincular** cierra la sesión de WhatsApp en el sistema.
 
 Si el servicio de WhatsApp no está instalado o se detuvo, el panel lo indica y el resto del sistema sigue funcionando.
+
+![Panel de WhatsApp Web](assets/33-whatsapp.png)
 
 ## 9. Formularios y validaciones
 

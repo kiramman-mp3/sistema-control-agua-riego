@@ -185,4 +185,4 @@ Para la persona que **graba la pantalla**. Dice qué preparar antes de cada vide
 - Probar **una escena** con la voz sintética antes de generar todo: nombres, siglas y números (ver la tabla de pronunciación en la [narración](narracion/00-LEEME.md)).
 - Ajustar el tiempo de la voz al clip (no al revés): si el clip es corto, agregar pausas; si es largo, cortar espera en pantalla.
 - Revisar los subtítulos con alguien de la Junta antes de publicar.
-- Retomar las **capturas** de `docs/assets/` con la versión nueva de las pantallas (las actuales son de la `v1.6.0`).
+- Las **capturas** de `docs/assets/` ya se renovaron el 2026-11-30 con la versión actual; sirven de referencia visual de cómo debe verse cada pantalla al grabar.

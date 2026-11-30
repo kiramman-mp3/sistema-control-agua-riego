@@ -46,7 +46,7 @@ Más abajo está quiénes somos, nuestra misión y quiénes forman la directiva.
 
 [pausa]
 
-Y aquí, dónde y cuándo atendemos. Atendemos los sábados, de ocho de la mañana a doce del día, en el Complejo PROMACERO, sector La Merced.
+Y aquí, dónde y cuándo atendemos. Atendemos los sábados, de ocho de la mañana a doce del día, en el Complejo Promacero, sector La Merced.
 
 Aquí también están el teléfono y el correo de la Junta.
 
