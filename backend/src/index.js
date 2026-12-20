@@ -4,6 +4,8 @@ const app = require('./app');
 const logger = require('./shared/logger');
 
 const { purgarIntentosViejos } = require('./controllers/authController');
+const nubeStorage = require('./services/nubeStorage');
+const nubeService = require('./services/nubeService');
 
 const server = app.listen(env.PORT, env.HOST, () => {
   logger.info('servidor iniciado', { url: `http://${env.HOST}:${env.PORT}/api`, entorno: env.NODE_ENV });
@@ -21,6 +23,26 @@ async function purgar() {
 }
 purgar();
 setInterval(purgar, 24 * 60 * 60 * 1000).unref();
+
+// Nube: las subidas grandes desde conexiones lentas necesitan más que los 5 minutos por petición de Node.
+// Delante está el proxy (Caddy), que es quien corta las conexiones colgadas.
+if (nubeStorage.habilitada()) {
+  server.requestTimeout = 60 * 60 * 1000;
+  logger.info('nube habilitada', { dir: env.NUBE_DIR });
+}
+
+// Nube: vacía la papelera vencida, las subidas interrumpidas y el contenido huérfano al arrancar y una vez al día.
+async function mantenerNube() {
+  if (!nubeStorage.habilitada()) return;
+  try {
+    const resultado = await nubeService.mantenimiento();
+    if (Object.values(resultado).some(Boolean)) logger.info('mantenimiento de la nube', resultado);
+  } catch (error) {
+    logger.warn('no se pudo hacer el mantenimiento de la nube', { err: error });
+  }
+}
+mantenerNube();
+setInterval(mantenerNube, 24 * 60 * 60 * 1000).unref();
 
 // Cierre ordenado: deja de aceptar conexiones, termina las peticiones en curso y libera el pool.
 let cerrando = false;

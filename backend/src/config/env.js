@@ -47,7 +47,18 @@ const esquema = z.object({
     (v) => (v === '' ? undefined : v),
     z.string().min(32, 'WHATSAPP_SERVICE_TOKEN debe tener al menos 32 caracteres').optional()
   ),
-  WHATSAPP_TIMEOUT_MS: z.coerce.number().int().positive().default(15000)
+  WHATSAPP_TIMEOUT_MS: z.coerce.number().int().positive().default(15000),
+  // Nube de la directiva. Sin NUBE_DIR la nube queda deshabilitada y el resto del sistema funciona igual.
+  // En el servidor es un volumen propio (p. ej. /srv/nube) para que la nube nunca llene el disco del sistema.
+  NUBE_DIR: z.preprocess((v) => (v === '' ? undefined : v), z.string().optional()),
+  // Tamaño máximo de un archivo (MB).
+  NUBE_MAX_ARCHIVO_MB: z.coerce.number().int().min(1).default(1024),
+  // Espacio del volumen que nunca se llena (MB), para poder siempre mover, renombrar y vaciar la papelera.
+  NUBE_RESERVA_MB: z.coerce.number().int().min(0).default(512),
+  // Capacidad total de la nube (MB). Sin valor se usa el tamaño del volumen de NUBE_DIR menos la reserva.
+  NUBE_CAPACIDAD_MB: z.preprocess((v) => (v === '' ? undefined : v), z.coerce.number().int().min(1).optional()),
+  // Días que lo eliminado queda en la papelera antes de borrarse definitivamente.
+  NUBE_PAPELERA_DIAS: z.coerce.number().int().min(1).default(30)
 });
 
 const resultado = esquema.safeParse(process.env);
@@ -62,5 +73,6 @@ module.exports = {
   ...env,
   LOG_LEVEL: env.LOG_LEVEL ?? (env.NODE_ENV === 'test' ? 'silent' : 'info'),
   esProduccion: env.NODE_ENV === 'production',
-  esTest: env.NODE_ENV === 'test'
+  esTest: env.NODE_ENV === 'test',
+  NUBE_DIR: env.NUBE_DIR ? path.resolve(env.NUBE_DIR) : null
 };
