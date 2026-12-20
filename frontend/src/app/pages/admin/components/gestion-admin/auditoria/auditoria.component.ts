@@ -21,6 +21,12 @@ const ACCIONES = [
   'PAGO',
   'TRANSFERIR',
   'CONVOCAR',
+  // Nube de la directiva
+  'SUBIR',
+  'DESCARGAR',
+  'RESTAURAR',
+  'ELIMINAR_DEFINITIVO',
+  'VACIAR_PAPELERA',
 ];
 
 /**

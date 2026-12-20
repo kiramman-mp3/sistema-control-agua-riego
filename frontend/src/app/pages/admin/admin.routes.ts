@@ -59,6 +59,35 @@ const seccionesGestionInterna: Routes = [
   { path: '**', redirectTo: 'auditoria' },
 ];
 
+const cargarExplorador = () =>
+  import('./components/nube/explorador.component').then((m) => m.ExploradorComponent);
+
+/** Nube: la carpeta abierta va en la URL (/admin/nube/compartido/12); `tipo` llega como input del explorador. */
+const seccionesNube: Routes = [
+  { path: '', pathMatch: 'full', redirectTo: 'compartido' },
+  { path: 'compartido', data: { tipo: 'COMPARTIDO' }, loadComponent: cargarExplorador },
+  { path: 'compartido/:carpeta', data: { tipo: 'COMPARTIDO' }, loadComponent: cargarExplorador },
+  {
+    path: 'personal',
+    title: 'Mi espacio · Junta La Jones',
+    data: { tipo: 'PERSONAL' },
+    loadComponent: cargarExplorador,
+  },
+  {
+    path: 'personal/:carpeta',
+    title: 'Mi espacio · Junta La Jones',
+    data: { tipo: 'PERSONAL' },
+    loadComponent: cargarExplorador,
+  },
+  {
+    path: 'papelera',
+    title: 'Papelera · Junta La Jones',
+    loadComponent: () =>
+      import('./components/nube/papelera.component').then((m) => m.PapeleraComponent),
+  },
+  { path: '**', redirectTo: 'compartido' },
+];
+
 /**
  * Cada sección de finanzas vive en un solo apartado (/admin/ajustes/facturacion). Una URL que la
  * pone en otro apartado (/admin/cobros/facturacion) o la nombra como antes (agua-anual) lleva a la
@@ -138,6 +167,12 @@ export const ADMIN_ROUTES: Routes = [
         (m) => m.GestionAdminComponent,
       ),
     children: seccionesGestionInterna,
+  },
+  {
+    path: 'nube',
+    title: 'Nube · Junta La Jones',
+    loadComponent: () => import('./components/nube/nube.component').then((m) => m.NubeComponent),
+    children: seccionesNube,
   },
   {
     path: 'noticias',

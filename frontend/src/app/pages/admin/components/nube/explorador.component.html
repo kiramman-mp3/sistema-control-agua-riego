@@ -1,0 +1,439 @@
+<section
+  class="nube-explorador"
+  [class.nube-explorador--arrastrando]="arrastrando()"
+  [attr.aria-busy]="cargando() || ocupado()"
+  aria-labelledby="nube-ubicacion"
+  (dragenter)="alEntrarArrastre($event)"
+  (dragover)="alArrastrar($event)"
+  (dragleave)="alSalirArrastre()"
+  (drop)="alSoltar($event)"
+>
+  <div class="toolbar toolbar--panel">
+    <div class="search-field toolbar__grow">
+      <i class="ri-search-line" aria-hidden="true"></i>
+      <input
+        class="input"
+        type="search"
+        [ngModel]="busqueda()"
+        (ngModelChange)="alBuscar($event)"
+        placeholder="Buscar por nombre en el Compartido y en Mi espacio…"
+        aria-label="Buscar archivos y carpetas"
+      />
+    </div>
+    <span class="toolbar__sep" aria-hidden="true"></span>
+    <div class="nube-vista" role="group" aria-label="Forma de mostrar">
+      <button
+        type="button"
+        class="icon-btn icon-btn--bordered"
+        [class.nube-vista--activa]="vista() === 'lista'"
+        [attr.aria-pressed]="vista() === 'lista'"
+        aria-label="Ver como lista"
+        title="Lista"
+        (click)="cambiarVista('lista')"
+      >
+        <i class="ri-list-check" aria-hidden="true"></i>
+      </button>
+      <button
+        type="button"
+        class="icon-btn icon-btn--bordered"
+        [class.nube-vista--activa]="vista() === 'cuadricula'"
+        [attr.aria-pressed]="vista() === 'cuadricula'"
+        aria-label="Ver como cuadrícula"
+        title="Cuadrícula"
+        (click)="cambiarVista('cuadricula')"
+      >
+        <i class="ri-layout-grid-line" aria-hidden="true"></i>
+      </button>
+    </div>
+    <button type="button" class="btn btn--outline" [disabled]="!espacio()" (click)="nuevaCarpeta()">
+      <i class="ri-folder-add-line" aria-hidden="true"></i> Nueva carpeta
+    </button>
+    <label class="btn btn--primary btn-upload pressable" [class.btn--disabled]="!espacio()">
+      <i class="ri-upload-cloud-2-line" aria-hidden="true"></i> Subir archivos
+      <input
+        type="file"
+        class="sr-only"
+        multiple
+        [disabled]="!espacio()"
+        (change)="alElegirArchivos($event)"
+      />
+    </label>
+  </div>
+
+  @if (resultados() || buscando()) {
+    <!-- Resultados de búsqueda: en el Compartido y en el espacio propio -->
+    <div class="nube-panel">
+      <div class="nube-panel__head">
+        <h3 class="nube-panel__titulo" id="nube-ubicacion">
+          <i class="ri-search-line" aria-hidden="true"></i> Resultados para «{{
+            busqueda().trim()
+          }}»
+        </h3>
+        <button type="button" class="btn btn--ghost btn--sm" (click)="limpiarBusqueda()">
+          <i class="ri-close-line" aria-hidden="true"></i> Quitar búsqueda
+        </button>
+      </div>
+      @if (buscando()) {
+        <app-skeleton [filas]="3" mensaje="Buscando…" />
+      } @else if (resultados(); as r) {
+        @if (!r.carpetas.length && !r.archivos.length) {
+          <app-empty-state
+            icono="ri-search-line"
+            titulo="Sin resultados"
+            mensaje="Pruebe con otra palabra del nombre."
+          />
+        } @else {
+          <ul class="nube-resultados">
+            @for (c of r.carpetas; track c.id) {
+              <li>
+                <a class="nube-resultados__item" [routerLink]="rutaDeResultado(c.espacio_id, c.id)">
+                  <i class="ri-folder-3-fill nube-icono--carpeta" aria-hidden="true"></i>
+                  <span class="nube-resultados__nombre">{{ c.nombre }}</span>
+                  <span class="nube-resultados__donde">{{ nombreEspacio(c.espacio_id) }}</span>
+                </a>
+              </li>
+            }
+            @for (a of r.archivos; track a.id) {
+              <li>
+                <a
+                  class="nube-resultados__item"
+                  [routerLink]="rutaDeResultado(a.espacio_id, a.carpeta_id)"
+                >
+                  <i [class]="icono(a.nombre)" class="nube-icono" aria-hidden="true"></i>
+                  <span class="nube-resultados__nombre">{{ a.nombre }}</span>
+                  <span class="nube-resultados__donde"
+                    >{{ nombreEspacio(a.espacio_id) }} · {{ bytes(a.tamano_bytes) }}</span
+                  >
+                </a>
+              </li>
+            }
+          </ul>
+        }
+      }
+    </div>
+  } @else {
+    <div class="nube-panel">
+      <nav class="nube-migas" aria-label="Ubicación">
+        <ol>
+          <li>
+            @if (contenido()?.ruta?.length) {
+              <a [routerLink]="rutaBase()">{{ nombreRaiz() }}</a>
+            } @else {
+              <span id="nube-ubicacion" aria-current="page">{{ nombreRaiz() }}</span>
+            }
+          </li>
+          @for (paso of contenido()?.ruta ?? []; track paso.id; let ultimo = $last) {
+            <li>
+              <i class="ri-arrow-right-s-line" aria-hidden="true"></i>
+              @if (ultimo) {
+                <span id="nube-ubicacion" aria-current="page">{{ paso.nombre }}</span>
+              } @else {
+                <a [routerLink]="[rutaBase(), paso.id]">{{ paso.nombre }}</a>
+              }
+            </li>
+          }
+        </ol>
+      </nav>
+
+      @if (noEncontrada()) {
+        <app-empty-state
+          icono="ri-folder-unknow-line"
+          titulo="Esta carpeta ya no existe"
+          mensaje="Puede que la hayan enviado a la papelera o movido a otro lugar."
+        >
+          <a class="btn btn--outline btn--sm" [routerLink]="rutaBase()">Ir a {{ nombreRaiz() }}</a>
+        </app-empty-state>
+      } @else if (error()) {
+        <app-empty-state
+          tono="error"
+          icono="ri-wifi-off-line"
+          titulo="No se pudo abrir la carpeta"
+          [mensaje]="error()"
+        >
+          <button type="button" class="btn btn--outline btn--sm" (click)="cargar()">
+            Reintentar
+          </button>
+        </app-empty-state>
+      } @else if (!contenido()) {
+        <app-skeleton [filas]="5" mensaje="Abriendo la carpeta…" />
+      } @else if (vacia()) {
+        <app-empty-state
+          icono="ri-upload-cloud-2-line"
+          titulo="Esta carpeta está vacía"
+          mensaje="Arrastre archivos aquí o use «Subir archivos»."
+        />
+      } @else if (vista() === 'lista') {
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Contenido de la carpeta">
+          <table class="fin-table nube-tabla">
+            <thead>
+              <tr>
+                <th scope="col">Nombre</th>
+                <th scope="col" class="num">Tamaño</th>
+                <th scope="col">Modificado</th>
+                @if (esCompartido()) {
+                  <th scope="col">Subido por</th>
+                }
+                <th scope="col"><span class="sr-only">Acciones</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (c of contenido()!.carpetas; track c.id) {
+                <tr>
+                  <td>
+                    <a class="nube-nombre" [routerLink]="[rutaBase(), c.id]">
+                      <i class="ri-folder-3-fill nube-icono--carpeta" aria-hidden="true"></i>
+                      <span>{{ c.nombre }}</span>
+                    </a>
+                  </td>
+                  <td class="num fin-table__muted">
+                    {{ c.elementos }} {{ c.elementos === 1 ? 'elemento' : 'elementos' }}
+                  </td>
+                  <td class="cell-nowrap">{{ c.updated_at | fechaLocal }}</td>
+                  @if (esCompartido()) {
+                    <td></td>
+                  }
+                  <td class="cell-actions">
+                    <app-menu [etiqueta]="'Acciones de la carpeta ' + c.nombre">
+                      <button
+                        type="button"
+                        class="menu__item"
+                        role="menuitem"
+                        (click)="renombrar(c, 'carpeta')"
+                      >
+                        <i class="ri-edit-line" aria-hidden="true"></i> Renombrar
+                      </button>
+                      <button
+                        type="button"
+                        class="menu__item"
+                        role="menuitem"
+                        (click)="mover(c, 'carpeta')"
+                      >
+                        <i class="ri-folder-transfer-line" aria-hidden="true"></i> Mover a…
+                      </button>
+                      @if (!esCompartido()) {
+                        <button
+                          type="button"
+                          class="menu__item"
+                          role="menuitem"
+                          (click)="pasarAlCompartido(c, 'carpeta')"
+                        >
+                          <i class="ri-team-line" aria-hidden="true"></i> Pasar al compartido
+                        </button>
+                      }
+                      <button
+                        type="button"
+                        class="menu__item menu__item--danger"
+                        role="menuitem"
+                        (click)="eliminar(c, 'carpeta')"
+                      >
+                        <i class="ri-delete-bin-line" aria-hidden="true"></i> Enviar a la papelera
+                      </button>
+                    </app-menu>
+                  </td>
+                </tr>
+              }
+              @for (a of contenido()!.archivos; track a.id) {
+                <tr>
+                  <td>
+                    <button type="button" class="nube-nombre" (click)="abrirArchivo(a)">
+                      <i [class]="icono(a.nombre)" class="nube-icono" aria-hidden="true"></i>
+                      <span>{{ a.nombre }}</span>
+                    </button>
+                  </td>
+                  <td class="num">{{ bytes(a.tamano_bytes) }}</td>
+                  <td class="cell-nowrap">{{ a.updated_at | fechaLocal }}</td>
+                  @if (esCompartido()) {
+                    <td>{{ a.subido_por }}</td>
+                  }
+                  <td class="cell-actions">
+                    <app-menu [etiqueta]="'Acciones del archivo ' + a.nombre">
+                      <button
+                        type="button"
+                        class="menu__item"
+                        role="menuitem"
+                        (click)="descargar(a)"
+                      >
+                        <i class="ri-download-2-line" aria-hidden="true"></i> Descargar
+                      </button>
+                      @if (a.vista_previa) {
+                        <button
+                          type="button"
+                          class="menu__item"
+                          role="menuitem"
+                          (click)="viendo.set(a)"
+                        >
+                          <i class="ri-eye-line" aria-hidden="true"></i> Vista previa
+                        </button>
+                      }
+                      <button
+                        type="button"
+                        class="menu__item"
+                        role="menuitem"
+                        (click)="renombrar(a, 'archivo')"
+                      >
+                        <i class="ri-edit-line" aria-hidden="true"></i> Renombrar
+                      </button>
+                      <button
+                        type="button"
+                        class="menu__item"
+                        role="menuitem"
+                        (click)="mover(a, 'archivo')"
+                      >
+                        <i class="ri-folder-transfer-line" aria-hidden="true"></i> Mover a…
+                      </button>
+                      @if (!esCompartido()) {
+                        <button
+                          type="button"
+                          class="menu__item"
+                          role="menuitem"
+                          (click)="pasarAlCompartido(a, 'archivo')"
+                        >
+                          <i class="ri-team-line" aria-hidden="true"></i> Pasar al compartido
+                        </button>
+                      }
+                      <button
+                        type="button"
+                        class="menu__item menu__item--danger"
+                        role="menuitem"
+                        (click)="eliminar(a, 'archivo')"
+                      >
+                        <i class="ri-delete-bin-line" aria-hidden="true"></i> Enviar a la papelera
+                      </button>
+                    </app-menu>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      } @else {
+        <ul class="nube-cuadricula" aria-label="Contenido de la carpeta">
+          @for (c of contenido()!.carpetas; track c.id) {
+            <li class="nube-tarjeta">
+              <a class="nube-tarjeta__abrir" [routerLink]="[rutaBase(), c.id]">
+                <i
+                  class="ri-folder-3-fill nube-tarjeta__icono nube-icono--carpeta"
+                  aria-hidden="true"
+                ></i>
+                <span class="nube-tarjeta__nombre">{{ c.nombre }}</span>
+                <span class="nube-tarjeta__meta"
+                  >{{ c.elementos }} {{ c.elementos === 1 ? 'elemento' : 'elementos' }}</span
+                >
+              </a>
+              <app-menu [etiqueta]="'Acciones de la carpeta ' + c.nombre">
+                <button
+                  type="button"
+                  class="menu__item"
+                  role="menuitem"
+                  (click)="renombrar(c, 'carpeta')"
+                >
+                  <i class="ri-edit-line" aria-hidden="true"></i> Renombrar
+                </button>
+                <button
+                  type="button"
+                  class="menu__item"
+                  role="menuitem"
+                  (click)="mover(c, 'carpeta')"
+                >
+                  <i class="ri-folder-transfer-line" aria-hidden="true"></i> Mover a…
+                </button>
+                @if (!esCompartido()) {
+                  <button
+                    type="button"
+                    class="menu__item"
+                    role="menuitem"
+                    (click)="pasarAlCompartido(c, 'carpeta')"
+                  >
+                    <i class="ri-team-line" aria-hidden="true"></i> Pasar al compartido
+                  </button>
+                }
+                <button
+                  type="button"
+                  class="menu__item menu__item--danger"
+                  role="menuitem"
+                  (click)="eliminar(c, 'carpeta')"
+                >
+                  <i class="ri-delete-bin-line" aria-hidden="true"></i> Enviar a la papelera
+                </button>
+              </app-menu>
+            </li>
+          }
+          @for (a of contenido()!.archivos; track a.id) {
+            <li class="nube-tarjeta">
+              <button type="button" class="nube-tarjeta__abrir" (click)="abrirArchivo(a)">
+                <i
+                  [class]="icono(a.nombre)"
+                  class="nube-tarjeta__icono nube-icono"
+                  aria-hidden="true"
+                ></i>
+                <span class="nube-tarjeta__nombre" [title]="a.nombre">{{ a.nombre }}</span>
+                <span class="nube-tarjeta__meta">{{ bytes(a.tamano_bytes) }}</span>
+              </button>
+              <app-menu [etiqueta]="'Acciones del archivo ' + a.nombre">
+                <button type="button" class="menu__item" role="menuitem" (click)="descargar(a)">
+                  <i class="ri-download-2-line" aria-hidden="true"></i> Descargar
+                </button>
+                <button
+                  type="button"
+                  class="menu__item"
+                  role="menuitem"
+                  (click)="renombrar(a, 'archivo')"
+                >
+                  <i class="ri-edit-line" aria-hidden="true"></i> Renombrar
+                </button>
+                <button
+                  type="button"
+                  class="menu__item"
+                  role="menuitem"
+                  (click)="mover(a, 'archivo')"
+                >
+                  <i class="ri-folder-transfer-line" aria-hidden="true"></i> Mover a…
+                </button>
+                @if (!esCompartido()) {
+                  <button
+                    type="button"
+                    class="menu__item"
+                    role="menuitem"
+                    (click)="pasarAlCompartido(a, 'archivo')"
+                  >
+                    <i class="ri-team-line" aria-hidden="true"></i> Pasar al compartido
+                  </button>
+                }
+                <button
+                  type="button"
+                  class="menu__item menu__item--danger"
+                  role="menuitem"
+                  (click)="eliminar(a, 'archivo')"
+                >
+                  <i class="ri-delete-bin-line" aria-hidden="true"></i> Enviar a la papelera
+                </button>
+              </app-menu>
+            </li>
+          }
+        </ul>
+      }
+    </div>
+  }
+
+  @if (arrastrando()) {
+    <div class="nube-soltar" aria-hidden="true">
+      <i class="ri-upload-cloud-2-line"></i>
+      <strong>Suelte los archivos para subirlos</strong>
+      <span
+        >a «{{
+          contenido()?.ruta?.length
+            ? contenido()!.ruta[contenido()!.ruta.length - 1].nombre
+            : nombreRaiz()
+        }}»</span
+      >
+    </div>
+  }
+</section>
+
+@if (moviendo(); as m) {
+  <app-mover-dialogo [elemento]="m" (cerrar)="moviendo.set(null)" (movido)="alMover()" />
+}
+
+@if (viendo(); as v) {
+  <app-vista-previa [archivo]="v" (cerrar)="viendo.set(null)" (descargar)="descargar(v)" />
+}
