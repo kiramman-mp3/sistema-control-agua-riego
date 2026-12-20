@@ -11,8 +11,14 @@ www.agua.ejemplo.ec {
 agua.ejemplo.ec {
 	encode zstd gzip
 
-	# Los documentos firmados y comprobantes pueden pesar varios MB.
-	request_body {
+	# Los documentos firmados y comprobantes pueden pesar varios MB; la nube de la directiva admite archivos de
+	# hasta 1 GB (NUBE_MAX_ARCHIVO_MB). Caddy no corta por tiempo las subidas lentas.
+	@nube path /api/nube/*
+	@resto not path /api/nube/*
+	request_body @nube {
+		max_size 1GB
+	}
+	request_body @resto {
 		max_size 12MB
 	}
 

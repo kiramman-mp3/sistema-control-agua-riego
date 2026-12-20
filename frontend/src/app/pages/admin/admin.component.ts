@@ -5,6 +5,7 @@ import { filter, map } from 'rxjs';
 import { AuthService } from '../../core/services/auth.service';
 import { WhatsAppSesionService } from '../../core/services/whatsapp-sesion.service';
 import { WhatsAppPanelComponent } from '../../shared/whatsapp-panel/whatsapp-panel.component';
+import { PanelSubidasComponent } from './components/nube/panel-subidas.component';
 
 interface ItemMenu {
   ruta: string;
@@ -22,7 +23,13 @@ interface ItemMenu {
 @Component({
   selector: 'app-admin',
   standalone: true,
-  imports: [RouterOutlet, RouterLink, RouterLinkActive, WhatsAppPanelComponent],
+  imports: [
+    RouterOutlet,
+    RouterLink,
+    RouterLinkActive,
+    WhatsAppPanelComponent,
+    PanelSubidasComponent,
+  ],
   templateUrl: './admin.component.html',
   styleUrls: ['./admin.component.scss'],
 })
@@ -91,6 +98,7 @@ export class AdminComponent {
       corta: 'Noticias',
       icono: 'ri-newspaper-line',
     },
+    { ruta: '/admin/nube', etiqueta: 'Nube', corta: 'Nube', icono: 'ri-cloud-line' },
   ];
 
   /** Panel de la barra inferior (móvil) con los apartados financieros y la gestión interna. */

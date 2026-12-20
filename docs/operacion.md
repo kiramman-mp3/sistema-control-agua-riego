@@ -196,3 +196,44 @@ Conviene además un monitor **externo** (por ejemplo UptimeRobot, gratuito) que 
 | `zod` 3.x (vía `chromium-bidi`) | Consumo de memoria con colecciones enormes | Solo valida mensajes del protocolo del navegador local, nunca datos de la red. |
 
 El servicio de WhatsApp escucha solo en `127.0.0.1` y exige token. Revise estos avisos de nuevo al actualizar `whatsapp-web.js`. La decisión y sus mitigaciones están en [`architecture/adr/0001-riesgo-aceptado-whatsapp-web-js.md`](architecture/adr/0001-riesgo-aceptado-whatsapp-web-js.md). Para que el servicio arranque con el equipo y se reinicie si se cae, use [`deploy/junta-whatsapp.service.example`](../deploy/junta-whatsapp.service.example).
+
+## 5. Nube de la directiva
+
+La nube guarda los archivos de la directiva (ADMIN y TESORERO): un espacio **compartido** y un espacio **personal** por cuenta que solo ve su dueño. No hay cuotas por persona: todos llenan el mismo total. Se activa con `NUBE_DIR` en `backend/.env`; sin esa variable el resto del sistema funciona igual.
+
+### Volumen propio
+
+La nube vive en un volumen de tamaño fijo, separado de la partición donde están MySQL, `uploads/` y `backups/`. Así, aunque la nube se llene, el sistema principal sigue funcionando. En el VPS (100 GB, de los que quedan unos 10 GB para el sistema):
+
+```bash
+df -h /                                            # compruebe que hay más de 90 GB libres
+sudo fallocate -l 80G /srv/nube.img
+sudo mkfs.ext4 -m 0 -L nube /srv/nube.img          # -m 0: sin bloques reservados para root
+sudo fallocate -l 80G /srv/nube.img                # de nuevo: mkfs libera los bloques y la imagen queda dispersa
+sudo mkdir -p /srv/nube
+echo '/srv/nube.img /srv/nube ext4 loop,noexec,nosuid,nodev,X-fstrim.notrim 0 2' | sudo tee -a /etc/fstab
+sudo mount /srv/nube && sudo chown junta:junta /srv/nube && sudo chmod 700 /srv/nube
+df -h /srv/nube                                    # debe mostrar unos 79 GB
+du -h /srv/nube.img                                # debe ocupar los 80 GB reales, no unos pocos MB
+```
+
+`noexec` impide ejecutar cualquier programa guardado en la nube. Sin el segundo `fallocate` y sin `X-fstrim.notrim`, la imagen solo ocupa lo que se va escribiendo y los 80 GB no quedan apartados: el sistema podría llenar el disco antes que la nube.
+
+Producción y pruebas comparten el volumen, **cada uno en su propia subcarpeta**: `/srv/nube/produccion` y `/srv/nube/pruebas`. Nunca apunte los dos al mismo `NUBE_DIR`: el mantenimiento diario de uno borraría los archivos del otro, porque no los encuentra en su base.
+
+### Configuración
+
+1. En `backend/.env`: `NUBE_DIR=/srv/nube/produccion` (en pruebas, `NUBE_DIR=/srv/nube/pruebas` y `NUBE_CAPACIDAD_MB=2048` para que no se muestre todo el volumen). La carpeta se crea sola. Opcionales: `NUBE_MAX_ARCHIVO_MB` (1024), `NUBE_RESERVA_MB` (512) y `NUBE_PAPELERA_DIAS` (30).
+2. En el servicio systemd (`ProtectSystem=full`) agregue `ReadWritePaths=/srv/nube/produccion`, luego `sudo systemctl daemon-reload && sudo systemctl restart junta-backend`.
+3. En Caddy, permita archivos grandes solo en `/api/nube/*` (ver [`deploy/Caddyfile.example`](../deploy/Caddyfile.example)) y recargue: `sudo systemctl reload caddy`.
+4. Compruebe en el registro que aparece `nube habilitada`: `journalctl -u junta-backend -n 50`.
+
+La capacidad que ve la directiva es el tamaño del volumen menos `NUBE_RESERVA_MB` (o `NUBE_CAPACIDAD_MB`, si se define). Si un día se amplía el volumen (`resize2fs`), la nube crece sola.
+
+### Mantenimiento
+
+Al arrancar y una vez al día el backend borra lo que lleva más de `NUBE_PAPELERA_DIAS` en la papelera, las subidas interrumpidas de `tmp/` y el contenido que quedó en disco sin registro en la base. No requiere cron.
+
+### Respaldos
+
+**La nube no se respalda** (decisión de la Junta): `npm run respaldo` sigue cubriendo solo la base de datos y `backend/uploads/`, que no incluyen `/srv/nube`. La única forma de recuperar algo borrado por error es la papelera. Si se pierde el VPS o su disco, los archivos de la nube se pierden; la directiva debe guardar su propia copia de los documentos importantes. No copie `/srv/nube` dentro de `backups/`: llenaría la partición del sistema.
