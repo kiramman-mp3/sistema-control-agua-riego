@@ -89,7 +89,10 @@ const MIME_POR_EXTENSION = {
   webp: 'image/webp',
   heic: 'image/heic',
   txt: 'text/plain',
+  log: 'text/plain',
   csv: 'text/csv',
+  md: 'text/markdown',
+  json: 'application/json',
   doc: 'application/msword',
   docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
   xls: 'application/vnd.ms-excel',
@@ -109,20 +112,49 @@ const MIME_POR_EXTENSION = {
   opus: 'audio/ogg',
   wav: 'audio/wav',
   mp4: 'video/mp4',
+  m4v: 'video/mp4',
+  webm: 'video/webm',
   mov: 'video/quicktime',
   '3gp': 'video/3gpp'
 };
 
-// Tipos que se pueden ver en el navegador. Solo si el contenido tiene la firma que corresponde a la extensión.
-const FIRMAS_VISTA_PREVIA = {
-  'application/pdf': [Buffer.from('%PDF-')],
-  'image/png': [Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a])],
-  'image/jpeg': [Buffer.from([0xff, 0xd8, 0xff])],
-  'image/gif': [Buffer.from('GIF87a'), Buffer.from('GIF89a')],
-  'image/webp': [Buffer.from('RIFF')]
+/** Comprueba que la cabecera tenga `firma` a partir del byte `desde`. */
+const tiene = (firma, desde = 0) => {
+  const bytes = Buffer.isBuffer(firma) ? firma : Buffer.from(firma);
+  return (cabecera) => cabecera.length >= desde + bytes.length && cabecera.subarray(desde, desde + bytes.length).equals(bytes);
+};
+const todas = (...pruebas) => (cabecera) => pruebas.every((p) => p(cabecera));
+/** MP4, MOV, M4A y 3GP comparten contenedor: una caja "ftyp" (o, en MOV antiguos, moov/mdat/wide/free) en el byte 4. */
+const contenedorMp4 = tiene('ftyp', 4);
+const contenedorMov = (c) => ['ftyp', 'moov', 'mdat', 'wide', 'free'].some((caja) => tiene(caja, 4)(c));
+/** MP3 con etiqueta ID3 o que empieza directamente con una trama de audio (11 bits en 1). */
+const audioMp3 = (c) => tiene('ID3')(c) || (c.length >= 2 && c[0] === 0xff && (c[1] & 0xe0) === 0xe0);
+/** Texto: sin bytes nulos al comienzo (así distingue git un archivo de texto de uno binario). */
+const esTexto = (c) => c.length > 0 && !c.includes(0);
+
+// Tipos que se pueden ver en el navegador. Solo si el contenido corresponde de verdad a la extensión.
+const PRUEBAS_VISTA_PREVIA = {
+  'application/pdf': tiene('%PDF-'),
+  'image/png': tiene([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]),
+  'image/jpeg': tiene([0xff, 0xd8, 0xff]),
+  'image/gif': (c) => tiene('GIF87a')(c) || tiene('GIF89a')(c),
+  'image/webp': todas(tiene('RIFF'), tiene('WEBP', 8)),
+  'video/mp4': contenedorMp4,
+  'video/quicktime': contenedorMov,
+  'video/3gpp': contenedorMp4,
+  'video/webm': tiene([0x1a, 0x45, 0xdf, 0xa3]),
+  'audio/mpeg': audioMp3,
+  'audio/mp4': contenedorMp4,
+  'audio/ogg': tiene('OggS'),
+  'audio/wav': todas(tiene('RIFF'), tiene('WAVE', 8)),
+  'text/plain': esTexto,
+  'text/csv': esTexto,
+  'text/markdown': esTexto,
+  'application/json': esTexto
 };
 const MIME_GENERICO = 'application/octet-stream';
-const BYTES_CABECERA = 16;
+// Lo suficiente para reconocer las firmas y para ver que un texto no traiga bytes binarios al comienzo.
+const BYTES_CABECERA = 1024;
 
 // Ejecutables de Windows (MZ), Linux (ELF), macOS (Mach-O) y scripts con intérprete (#!).
 const FIRMAS_PELIGROSAS = [
@@ -143,15 +175,25 @@ function validarExtension(nombre) {
   }
 }
 
-/** MIME con el que se guarda: el de la extensión, salvo que un tipo con vista previa no tenga la firma correcta. */
+/** MIME con el que se guarda: el de la extensión, salvo que un tipo con vista previa no tenga el contenido que dice. */
 function mimeDe(nombre, cabecera) {
   const mime = MIME_POR_EXTENSION[extensionDe(nombre)] ?? MIME_GENERICO;
-  const firmas = FIRMAS_VISTA_PREVIA[mime];
-  if (firmas && !firmas.some((f) => empiezaCon(cabecera, f))) return MIME_GENERICO;
+  const prueba = PRUEBAS_VISTA_PREVIA[mime];
+  if (prueba && !prueba(cabecera)) return MIME_GENERICO;
   return mime;
 }
 
-const tieneVistaPrevia = (mime) => Object.hasOwn(FIRMAS_VISTA_PREVIA, mime);
+const tieneVistaPrevia = (mime) => Object.hasOwn(PRUEBAS_VISTA_PREVIA, mime);
+
+/**
+ * Content-Type con el que se muestra un archivo en el navegador. Los textos (CSV, JSON, Markdown) van como texto
+ * plano para que se lean y no se descarguen; los MOV, como MP4, que los navegadores reproducen si el códec es H.264.
+ */
+function mimeParaVista(mime) {
+  if (mime.startsWith('text/') || mime === 'application/json') return 'text/plain; charset=utf-8';
+  if (mime === 'video/quicktime') return 'video/mp4';
+  return mime;
+}
 
 // --- Subida en flujo (motor de almacenamiento de multer) ---------------------------------------------------------
 
@@ -298,6 +340,7 @@ module.exports = {
   nombreNumerado,
   extensionDe,
   tieneVistaPrevia,
+  mimeParaVista,
   AlmacenTemporal,
   eliminarTemporal,
   guardarDefinitivo,
