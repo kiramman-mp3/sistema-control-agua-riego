@@ -35,10 +35,34 @@ const ICONOS: [string[], string][] = [
   [['ppt', 'pptx', 'odp'], 'ri-file-ppt-2-line'],
   [['png', 'jpg', 'jpeg', 'gif', 'webp', 'heic'], 'ri-image-line'],
   [['mp3', 'm4a', 'ogg', 'opus', 'wav'], 'ri-music-2-line'],
-  [['mp4', 'mov', '3gp'], 'ri-film-line'],
+  [['mp4', 'm4v', 'mov', '3gp', 'webm'], 'ri-film-line'],
   [['zip', 'rar', '7z'], 'ri-file-zip-line'],
-  [['txt'], 'ri-file-text-line'],
+  [['txt', 'log', 'md', 'json'], 'ri-file-text-line'],
 ];
+
+export type TipoVista = 'pdf' | 'imagen' | 'video' | 'audio' | 'texto';
+
+/** Cómo se muestra en el navegador un archivo con vista previa, según el tipo que confirmó el servidor. */
+export function tipoVista(mime: string): TipoVista {
+  if (mime === 'application/pdf') return 'pdf';
+  if (mime.startsWith('image/')) return 'imagen';
+  if (mime.startsWith('video/')) return 'video';
+  if (mime.startsWith('audio/')) return 'audio';
+  return 'texto';
+}
+
+/**
+ * Lee un texto que puede venir en UTF-8 o, si lo guardó un programa antiguo de Windows, en Windows-1252
+ * (así las tildes y la ñ se ven bien en los dos casos). `cortado`: el texto es solo el comienzo del archivo,
+ * y su último carácter puede haber quedado partido.
+ */
+export function decodificarTexto(datos: ArrayBuffer, cortado = false): string {
+  try {
+    return new TextDecoder('utf-8', { fatal: true }).decode(datos, { stream: cortado });
+  } catch {
+    return new TextDecoder('windows-1252').decode(datos);
+  }
+}
 
 /** Icono de Remix Icon para un nombre de archivo. */
 export function iconoArchivo(nombre: string): string {

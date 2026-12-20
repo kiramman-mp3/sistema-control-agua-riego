@@ -195,6 +195,14 @@ export class NubeService {
     return `${this.api}/archivos/${archivoId}/vista`;
   }
 
+  /** Los primeros `bytes` de un archivo con vista previa: para mostrar un texto sin traerlo entero. */
+  leerInicio(archivoId: number, bytes: number): Observable<ArrayBuffer> {
+    return this.http.get(this.urlVista(archivoId), {
+      responseType: 'arraybuffer',
+      headers: { Range: `bytes=0-${bytes - 1}` },
+    });
+  }
+
   /**
    * Sube un archivo informando el progreso. Usa XMLHttpRequest porque HttpClient con fetch no informa el
    * avance de las subidas; por eso agrega aquí la cookie de sesión y la cabecera CSRF, como el interceptor.

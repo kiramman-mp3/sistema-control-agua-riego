@@ -1,4 +1,11 @@
-import { extensionBloqueada, formatearBytes, iconoArchivo, problemaNombre } from './archivos';
+import {
+  decodificarTexto,
+  extensionBloqueada,
+  formatearBytes,
+  iconoArchivo,
+  problemaNombre,
+  tipoVista,
+} from './archivos';
 
 describe('formatearBytes', () => {
   it('elige la unidad y usa punto decimal', () => {
@@ -39,5 +46,34 @@ describe('reglas de archivos', () => {
     expect(problemaNombre('CON')).toMatch(/reservado/);
     expect(problemaNombre('final.')).toMatch(/punto/);
     expect(problemaNombre('x'.repeat(151))).toMatch(/150/);
+  });
+});
+
+describe('tipoVista', () => {
+  it('elige cómo mostrar cada tipo con vista previa', () => {
+    expect(tipoVista('application/pdf')).toBe('pdf');
+    expect(tipoVista('image/jpeg')).toBe('imagen');
+    expect(tipoVista('video/mp4')).toBe('video');
+    expect(tipoVista('audio/mpeg')).toBe('audio');
+    expect(tipoVista('text/csv')).toBe('texto');
+    expect(tipoVista('application/json')).toBe('texto');
+  });
+});
+
+describe('decodificarTexto', () => {
+  const bytes = (...valores: number[]) => new Uint8Array(valores).buffer;
+
+  it('lee UTF-8 y, si no lo es, Windows-1252 (archivos de programas antiguos)', () => {
+    expect(decodificarTexto(new TextEncoder().encode('Año de la minga').buffer)).toBe(
+      'Año de la minga',
+    );
+    // "Año" guardado por el Bloc de notas antiguo: la ñ es un solo byte (0xF1).
+    expect(decodificarTexto(bytes(0x41, 0xf1, 0x6f))).toBe('Año');
+  });
+
+  it('un texto cortado a la mitad de una letra sigue leyéndose como UTF-8', () => {
+    const completo = new TextEncoder().encode('canción');
+    const cortado = completo.slice(0, completo.length - 2).buffer; // la "ó" queda partida
+    expect(decodificarTexto(cortado, true)).toBe('canci');
   });
 });
