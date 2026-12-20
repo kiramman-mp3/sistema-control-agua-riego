@@ -5,3 +5,5 @@ node_modules/
 # WhatsApp Web JS auth & cache
 .wwebjs_auth/
 .wwebjs_cache/
+# Nube en desarrollo (NUBE_DIR=./nube-local)
+nube-local/
