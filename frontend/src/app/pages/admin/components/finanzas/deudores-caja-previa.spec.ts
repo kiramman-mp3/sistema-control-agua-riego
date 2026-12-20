@@ -16,7 +16,14 @@ const deudor = (id: number, nombre: string, parcial: Partial<Deudor>): Deudor =>
   persona_id: id,
   cedula: `180000000${id}`,
   nombre,
-  agua: { actual: 0, recargo_actual: 0, anteriores: 0, recargo_anteriores: 0, lotes_actual: [], total: 0 },
+  agua: {
+    actual: 0,
+    recargo_actual: 0,
+    anteriores: 0,
+    recargo_anteriores: 0,
+    lotes_actual: [],
+    total: 0,
+  },
   multas_asamblea: sinMultas,
   multas_minga: sinMultas,
   total_multas: 0,
@@ -36,7 +43,14 @@ const datos: Deudores = {
   },
   deudores: [
     deudor(1, 'Rosa Caiza', {
-      agua: { actual: 100, recargo_actual: 10, anteriores: 22, recargo_anteriores: 2, lotes_actual: ['LJA-1'], total: 132 },
+      agua: {
+        actual: 100,
+        recargo_actual: 10,
+        anteriores: 22,
+        recargo_anteriores: 2,
+        lotes_actual: ['LJA-1'],
+        total: 132,
+      },
       multas_asamblea: { actual: 5, anteriores: 10, meses: [{ mes: 3, valor: 5, cantidad: 1 }] },
       total_multas: 15,
       total: 147,
@@ -49,7 +63,10 @@ const datos: Deudores = {
   ],
 } as unknown as Deudores;
 
-function configurar(api: Partial<Record<keyof FinanzasService, unknown>>, dialog: Partial<DialogService> = {}) {
+function configurar(
+  api: Partial<Record<keyof FinanzasService, unknown>>,
+  dialog: Partial<DialogService> = {},
+) {
   const notify = { success: vi.fn(), error: vi.fn(), warning: vi.fn(), info: vi.fn() };
   TestBed.configureTestingModule({
     providers: [
@@ -140,7 +157,14 @@ describe('Caja previa al sistema', () => {
   it('suma solo los registros vigentes', () => {
     configurar({
       getIngresosPrevios: () =>
-        of({ status: 'OK', data: [registro(1, 100.1, 'VIGENTE'), registro(2, 200.2, 'VIGENTE'), registro(3, 50, 'ANULADO')] }),
+        of({
+          status: 'OK',
+          data: [
+            registro(1, 100.1, 'VIGENTE'),
+            registro(2, 200.2, 'VIGENTE'),
+            registro(3, 50, 'ANULADO'),
+          ],
+        }),
     });
     const fixture = TestBed.createComponent(CajaPreviaComponent);
     fixture.detectChanges();
@@ -183,9 +207,15 @@ describe('Caja previa al sistema', () => {
 
   it('anular pide el motivo y no hace nada si se cancela', async () => {
     const anularIngresoPrevio = vi.fn(() => of({ status: 'OK', message: 'Anulado' }));
-    const solicitar = vi.fn().mockResolvedValueOnce(null).mockResolvedValueOnce('Registrado dos veces');
+    const solicitar = vi
+      .fn()
+      .mockResolvedValueOnce(null)
+      .mockResolvedValueOnce('Registrado dos veces');
     configurar(
-      { getIngresosPrevios: () => of({ status: 'OK', data: [registro(9, 10, 'VIGENTE')] }), anularIngresoPrevio },
+      {
+        getIngresosPrevios: () => of({ status: 'OK', data: [registro(9, 10, 'VIGENTE')] }),
+        anularIngresoPrevio,
+      },
       { solicitar },
     );
     const fixture = TestBed.createComponent(CajaPreviaComponent);

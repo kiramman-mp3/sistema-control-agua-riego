@@ -156,7 +156,11 @@ export class CobroCajaComponent {
     const anios = new Map<string, NodoAnio>();
     for (const o of this.obligaciones()) {
       const anterior = esDeAniosAnteriores(o, this.anioActual);
-      const claveAnio = anterior ? ANTERIORES : o.periodo_anio ? String(o.periodo_anio) : SIN_PERIODO;
+      const claveAnio = anterior
+        ? ANTERIORES
+        : o.periodo_anio
+          ? String(o.periodo_anio)
+          : SIN_PERIODO;
       let anio = anios.get(claveAnio);
       if (!anio) {
         anio = {

@@ -80,7 +80,9 @@ export function comprobanteDePagoAnual(p: PagoAnualDetalle): Comprobante {
     fechaHora: formatearFecha(p.fecha_pago, 'conHora'),
     usuarioNombre: p.usuario_nombre,
     usuarioCedula: p.cedula,
-    lineas: (p.detalles ?? []).flatMap((d) => lineasDeAgua(d.periodo_anio, Number(d.valor_pagado), Number(d.recargo ?? 0))),
+    lineas: (p.detalles ?? []).flatMap((d) =>
+      lineasDeAgua(d.periodo_anio, Number(d.valor_pagado), Number(d.recargo ?? 0)),
+    ),
     total: Number(p.valor_total),
     metodo: p.metodo,
     referencia: p.referencia,

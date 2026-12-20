@@ -35,8 +35,9 @@ const formVacio = (): FormCajaPrevia => ({ fecha: hoyEnEcuador(), valor: null, d
             <i class="ri-safe-2-line" aria-hidden="true"></i> Caja previa al sistema
           </h3>
           <p class="fin-panel__desc">
-            Total que la Junta ya tenía en caja antes del sistema: <strong class="money">{{ total() | moneda }}</strong>.
-            Se suma al saldo de caja, pero no crea recibos ni pagos.
+            Total que la Junta ya tenía en caja antes del sistema:
+            <strong class="money">{{ total() | moneda }}</strong>. Se suma al saldo de caja, pero no
+            crea recibos ni pagos.
           </p>
         </div>
         <button type="button" class="btn btn--primary pressable" (click)="abrir()">
@@ -47,7 +48,9 @@ const formVacio = (): FormCajaPrevia => ({ fecha: hoyEnEcuador(), valor: null, d
       @if (error()) {
         <div class="alert alert--danger" role="alert">
           {{ error() }}
-          <button type="button" class="btn btn--outline btn--sm" (click)="cargar()">Reintentar</button>
+          <button type="button" class="btn btn--outline btn--sm" (click)="cargar()">
+            Reintentar
+          </button>
         </div>
       } @else if (cargando() && !registros().length) {
         <div aria-live="polite">
@@ -126,7 +129,9 @@ const formVacio = (): FormCajaPrevia => ({ fecha: hoyEnEcuador(), valor: null, d
             </button>
           </div>
           <div class="sheet__body">
-            <p class="form-legend"><span class="req" aria-hidden="true">*</span> Campos obligatorios</p>
+            <p class="form-legend">
+              <span class="req" aria-hidden="true">*</span> Campos obligatorios
+            </p>
             <div class="field-row">
               <div class="field">
                 <label for="caja-fecha">Fecha <span class="req" aria-hidden="true">*</span></label>

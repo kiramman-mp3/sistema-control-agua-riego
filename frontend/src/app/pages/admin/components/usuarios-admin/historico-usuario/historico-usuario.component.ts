@@ -260,7 +260,11 @@ export class HistoricoUsuarioComponent {
     const anio = this.datos()?.anio ?? '';
     return [
       { id: 'agua', titulo: `Agua ${anio}`, subtotal: redondear(this.subtotalAgua()) },
-      { id: 'anteriores', titulo: 'Años anteriores', subtotal: redondear(this.subtotalAnteriores()) },
+      {
+        id: 'anteriores',
+        titulo: 'Años anteriores',
+        subtotal: redondear(this.subtotalAnteriores()),
+      },
       { id: 'multas', titulo: `Multas ${anio}`, subtotal: redondear(this.subtotalMultas()) },
     ];
   }
@@ -277,7 +281,10 @@ export class HistoricoUsuarioComponent {
       ['El valor por hectárea', this.valorHectarea],
       ['El agua de años anteriores', this.aguaAnterior],
       ...(['ASAMBLEA', 'MINGA'] as Tipo[]).flatMap((t): [string, number | null][] => [
-        [`Las multas de ${t === 'ASAMBLEA' ? 'asambleas' : 'mingas'} de años anteriores`, this.multas[t].anterior],
+        [
+          `Las multas de ${t === 'ASAMBLEA' ? 'asambleas' : 'mingas'} de años anteriores`,
+          this.multas[t].anterior,
+        ],
         ...this.multas[t].meses.map((v, i): [string, number | null] => [
           `La multa de ${t === 'ASAMBLEA' ? 'asambleas' : 'mingas'} de ${MESES[i].toLowerCase()}`,
           v,
@@ -289,13 +296,17 @@ export class HistoricoUsuarioComponent {
       if (v === null || v === undefined || (v as unknown) === '') continue;
       const n = Number(v);
       if (!Number.isFinite(n) || n < 0) errores.push(`${nombre} no puede ser negativo.`);
-      else if (Math.round(n * 100) !== n * 100) errores.push(`${nombre} admite dos decimales como máximo.`);
+      else if (Math.round(n * 100) !== n * 100)
+        errores.push(`${nombre} admite dos decimales como máximo.`);
     }
     return errores;
   }
 
   /** Valor a enviar: vacío no cambia nada, salvo que antes hubiera uno pendiente (entonces se quita con 0). */
-  private envio(valor: number | null, previo: MontoHistorico | null | undefined): number | undefined {
+  private envio(
+    valor: number | null,
+    previo: MontoHistorico | null | undefined,
+  ): number | undefined {
     if (this.bloqueadoMonto(previo)) return undefined;
     if (valor === null || (valor as unknown) === '') return previo ? 0 : undefined;
     return Number(valor);

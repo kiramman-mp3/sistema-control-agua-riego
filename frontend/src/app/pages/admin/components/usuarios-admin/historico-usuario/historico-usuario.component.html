@@ -68,7 +68,9 @@
     <div class="modal__body">
       <div class="alert alert--danger" role="alert">
         {{ errorCarga() }}
-        <button type="button" class="btn btn--outline btn--sm" (click)="cargar()">Reintentar</button>
+        <button type="button" class="btn btn--outline btn--sm" (click)="cargar()">
+          Reintentar
+        </button>
       </div>
     </div>
   } @else if (datos(); as d) {
@@ -236,8 +238,8 @@
                   </p>
                 } @else {
                   <p class="caption">
-                    «Ya pagó» deja la cuota pagada en papel, sin recibo y sin sumarse a los
-                    ingresos de caja.
+                    «Ya pagó» deja la cuota pagada en papel, sin recibo y sin sumarse a los ingresos
+                    de caja.
                   </p>
                 }
               }
