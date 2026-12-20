@@ -209,22 +209,26 @@ La nube vive en un volumen de tamaño fijo, separado de la partición donde est�
 df -h /                                            # compruebe que hay más de 90 GB libres
 sudo fallocate -l 80G /srv/nube.img
 sudo mkfs.ext4 -m 0 -L nube /srv/nube.img          # -m 0: sin bloques reservados para root
+sudo fallocate -l 80G /srv/nube.img                # de nuevo: mkfs libera los bloques y la imagen queda dispersa
 sudo mkdir -p /srv/nube
-echo '/srv/nube.img /srv/nube ext4 loop,noexec,nosuid,nodev 0 2' | sudo tee -a /etc/fstab
+echo '/srv/nube.img /srv/nube ext4 loop,noexec,nosuid,nodev,X-fstrim.notrim 0 2' | sudo tee -a /etc/fstab
 sudo mount /srv/nube && sudo chown junta:junta /srv/nube && sudo chmod 700 /srv/nube
 df -h /srv/nube                                    # debe mostrar unos 79 GB
+du -h /srv/nube.img                                # debe ocupar los 80 GB reales, no unos pocos MB
 ```
 
-`noexec` impide ejecutar cualquier programa guardado en la nube. Para probar primero en `pruebas.juntalajones.com` use un volumen pequeño aparte (por ejemplo `fallocate -l 2G /srv/nube-pruebas.img` montado en `/srv/nube-pruebas`).
+`noexec` impide ejecutar cualquier programa guardado en la nube. Sin el segundo `fallocate` y sin `X-fstrim.notrim`, la imagen solo ocupa lo que se va escribiendo y los 80 GB no quedan apartados: el sistema podría llenar el disco antes que la nube.
+
+Producción y pruebas comparten el volumen, **cada uno en su propia subcarpeta**: `/srv/nube/produccion` y `/srv/nube/pruebas`. Nunca apunte los dos al mismo `NUBE_DIR`: el mantenimiento diario de uno borraría los archivos del otro, porque no los encuentra en su base.
 
 ### Configuración
 
-1. En `backend/.env`: `NUBE_DIR=/srv/nube`. Opcionales: `NUBE_MAX_ARCHIVO_MB` (1024), `NUBE_RESERVA_MB` (512) y `NUBE_PAPELERA_DIAS` (30).
-2. En el servicio systemd (`ProtectSystem=full`) agregue `ReadWritePaths=/srv/nube`, luego `sudo systemctl daemon-reload && sudo systemctl restart junta-backend`.
+1. En `backend/.env`: `NUBE_DIR=/srv/nube/produccion` (en pruebas, `NUBE_DIR=/srv/nube/pruebas` y `NUBE_CAPACIDAD_MB=2048` para que no se muestre todo el volumen). La carpeta se crea sola. Opcionales: `NUBE_MAX_ARCHIVO_MB` (1024), `NUBE_RESERVA_MB` (512) y `NUBE_PAPELERA_DIAS` (30).
+2. En el servicio systemd (`ProtectSystem=full`) agregue `ReadWritePaths=/srv/nube/produccion`, luego `sudo systemctl daemon-reload && sudo systemctl restart junta-backend`.
 3. En Caddy, permita archivos grandes solo en `/api/nube/*` (ver [`deploy/Caddyfile.example`](../deploy/Caddyfile.example)) y recargue: `sudo systemctl reload caddy`.
 4. Compruebe en el registro que aparece `nube habilitada`: `journalctl -u junta-backend -n 50`.
 
-La capacidad que ve la directiva es el tamaño del volumen menos `NUBE_RESERVA_MB`. Si un día se amplía el volumen (`resize2fs`), la nube crece sola.
+La capacidad que ve la directiva es el tamaño del volumen menos `NUBE_RESERVA_MB` (o `NUBE_CAPACIDAD_MB`, si se define). Si un día se amplía el volumen (`resize2fs`), la nube crece sola.
 
 ### Mantenimiento
 

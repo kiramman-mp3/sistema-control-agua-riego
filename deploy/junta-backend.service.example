@@ -18,8 +18,8 @@ RestartSec=5
 NoNewPrivileges=true
 ProtectSystem=full
 ProtectHome=true
-# Con la nube habilitada (NUBE_DIR=/srv/nube), el servicio debe poder escribir en su volumen.
-# ReadWritePaths=/srv/nube
+# Con la nube habilitada (NUBE_DIR=/srv/nube/produccion), el servicio debe poder escribir en su carpeta.
+# ReadWritePaths=/srv/nube/produccion
 
 [Install]
 WantedBy=multi-user.target
