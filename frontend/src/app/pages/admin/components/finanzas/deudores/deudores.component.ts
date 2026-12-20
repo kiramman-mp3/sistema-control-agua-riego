@@ -167,9 +167,14 @@ export class DeudoresComponent implements OnInit {
         margin: { left: 14, right: 14 },
         didDrawPage: () => {
           doc.setFontSize(8);
-          doc.text(`Página ${doc.getNumberOfPages()}`, ancho - 14, doc.internal.pageSize.getHeight() - 8, {
-            align: 'right',
-          });
+          doc.text(
+            `Página ${doc.getNumberOfPages()}`,
+            ancho - 14,
+            doc.internal.pageSize.getHeight() - 8,
+            {
+              align: 'right',
+            },
+          );
         },
       });
       doc.save(`Deudores_${d.fecha}.pdf`);

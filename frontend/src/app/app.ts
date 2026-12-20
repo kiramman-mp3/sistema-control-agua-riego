@@ -6,11 +6,7 @@ import { ThemeService } from './core/services/theme.service';
 import { NotificationService } from './core/services/notification.service';
 import { ToastContainerComponent } from './shared/toast-container/toast-container.component';
 import { DialogContainerComponent } from './shared/dialog-container/dialog-container.component';
-import {
-  CORREO_JUNTA,
-  SEDE_JUNTA,
-  TELEFONO_JUNTA,
-} from './pages/inicio/informacion-junta.data';
+import { CORREO_JUNTA, SEDE_JUNTA, TELEFONO_JUNTA } from './pages/inicio/informacion-junta.data';
 
 @Component({
   selector: 'app-root',

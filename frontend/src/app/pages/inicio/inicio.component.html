@@ -302,8 +302,8 @@
             </div>
             <h3>Sin turnos programados</h3>
             <p class="text-muted">
-              Todavía no hay turnos de riego para el sector {{ nombreSectorModal }}. Consulte con
-              la directiva de la Junta o elija otro sector arriba.
+              Todavía no hay turnos de riego para el sector {{ nombreSectorModal }}. Consulte con la
+              directiva de la Junta o elija otro sector arriba.
             </p>
           </div>
         } @else {
@@ -334,13 +334,18 @@
                   "
                   [title]="
                     d.turnos.length
-                      ? d.dia_nombre + ': ' + d.turnos.length + (d.turnos.length === 1 ? ' turno' : ' turnos')
+                      ? d.dia_nombre +
+                        ': ' +
+                        d.turnos.length +
+                        (d.turnos.length === 1 ? ' turno' : ' turnos')
                       : d.dia_nombre + ': sin turnos'
                   "
                   (click)="seleccionarDia(d.dia_nombre)"
                 >
                   <span class="day-chip__largo">{{ d.dia_nombre }}</span>
-                  <span class="day-chip__corto" aria-hidden="true">{{ d.dia_nombre.slice(0, 3) }}</span>
+                  <span class="day-chip__corto" aria-hidden="true">{{
+                    d.dia_nombre.slice(0, 3)
+                  }}</span>
                   @if (d.turnos.length) {
                     <span class="day-chip__n">{{ d.turnos.length }}</span>
                   }
@@ -362,7 +367,11 @@
                     <span class="day-chip__n">{{ d.turnos.length }}</span>
                   </button>
                 }
-                <button type="button" class="btn btn--outline btn--sm" (click)="seleccionarDia('TODOS')">
+                <button
+                  type="button"
+                  class="btn btn--outline btn--sm"
+                  (click)="seleccionarDia('TODOS')"
+                >
                   Ver toda la semana
                 </button>
               </div>
@@ -631,9 +640,11 @@
         <div class="footer-note">
           <i class="ri-information-fill" aria-hidden="true"></i>
           <span
-            >El agua la recibe el representante del sector en nombre de todos sus usuarios: acuda
-            15 minutos antes a la compuerta.
-            <span class="footer-note__extra">Se entrega por orden de lista, sin excepción.</span></span
+            >El agua la recibe el representante del sector en nombre de todos sus usuarios: acuda 15
+            minutos antes a la compuerta.
+            <span class="footer-note__extra"
+              >Se entrega por orden de lista, sin excepción.</span
+            ></span
           >
         </div>
         <div class="footer-buttons">
