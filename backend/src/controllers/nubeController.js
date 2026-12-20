@@ -108,14 +108,18 @@ const subirArchivo = [
 // --- Descarga ----------------------------------------------------------------------------------------------------
 
 function enviar(res, { ruta, nombre, mime }, disposicion) {
+  const enLinea = disposicion === 'inline';
   res.set({
-    'Content-Type': mime,
+    'Content-Type': enLinea ? almacen.mimeParaVista(mime) : mime,
     'Content-Disposition': `${disposicion}; filename="${nombre.replace(/[^\x20-\x7e]|"/g, '_')}"; filename*=UTF-8''${encodeURIComponent(nombre)}`,
     'Cache-Control': 'private, no-store',
     'X-Content-Type-Options': 'nosniff'
   });
-  // Las imágenes se muestran en un documento aislado: aunque una imagen trajera algo raro, no corre nada.
-  if (disposicion === 'inline' && mime.startsWith('image/')) res.set('Content-Security-Policy', "default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; sandbox");
+  // Imágenes, videos, audios y textos se abren en un documento aislado: aunque trajeran algo raro, no corre nada.
+  // El PDF queda fuera porque el visor de PDF del navegador no funciona dentro de un documento aislado.
+  if (enLinea && mime !== 'application/pdf') {
+    res.set('Content-Security-Policy', "default-src 'none'; img-src 'self'; media-src 'self'; style-src 'unsafe-inline'; sandbox");
+  }
   res.sendFile(ruta, { dotfiles: 'deny' }, (error) => {
     if (error && !res.headersSent) res.status(404).json({ status: 'ERROR', message: 'Archivo no encontrado.' });
   });

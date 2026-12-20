@@ -131,6 +131,43 @@ test('un PDF falso se guarda pero sin vista previa', async () => {
   assert.equal((await api(presidente).get(`/archivos/${res.body.id}/vista`)).status, 400);
 });
 
+test('textos, videos y audios se ven en el navegador solo si su contenido es lo que dice la extensión', async () => {
+  const mp4 = Buffer.concat([Buffer.from([0, 0, 0, 0x18]), Buffer.from('ftypmp42'), Buffer.alloc(64)]);
+  const casos = [
+    [Buffer.from('Reunión del martes: traer el presupuesto.\n'), 'notas.txt', 'text/plain', true],
+    [Buffer.from('fecha,valor\n2026-12-01,150\n'), 'cuentas.csv', 'text/csv', true],
+    [Buffer.from([0x41, 0x00, 0x42]), 'binario.txt', 'application/octet-stream', false],
+    [mp4, 'minga.mp4', 'video/mp4', true],
+    [Buffer.from('esto no es un video'), 'falso.mp4', 'application/octet-stream', false],
+    [Buffer.concat([Buffer.from([0x1a, 0x45, 0xdf, 0xa3]), Buffer.alloc(32)]), 'clip.webm', 'video/webm', true],
+    [Buffer.concat([Buffer.from('ID3'), Buffer.alloc(32)]), 'audio.mp3', 'audio/mpeg', true],
+    [Buffer.concat([Buffer.from('RIFF'), Buffer.alloc(4), Buffer.from('WAVE'), Buffer.alloc(32)]), 'grabacion.wav', 'audio/wav', true],
+    [Buffer.concat([Buffer.from('RIFF'), Buffer.alloc(4), Buffer.from('WAVE'), Buffer.alloc(32)]), 'foto.webp', 'application/octet-stream', false]
+  ];
+  for (const [contenido, nombre, mime, vistaPrevia] of casos) {
+    const res = await api(presidente).subir(personalPresidente, contenido, nombre);
+    assert.equal(res.status, 201, `${nombre}: ${JSON.stringify(res.body)}`);
+    assert.equal(res.body.mime, mime, nombre);
+    assert.equal(res.body.vista_previa, vistaPrevia, nombre);
+  }
+
+  const csv = (await api(presidente).get(`/espacios/${personalPresidente}/contenido`)).body.archivos.find((a) => a.nombre === 'cuentas.csv');
+  const vista = await api(presidente).get(`/archivos/${csv.id}/vista`);
+  assert.equal(vista.status, 200);
+  // Como texto plano y aislado: se lee en el navegador en lugar de descargarse, y no puede correr nada.
+  assert.equal(vista.headers['content-type'], 'text/plain; charset=utf-8');
+  assert.match(vista.headers['content-security-policy'], /sandbox/);
+});
+
+test('la vista previa entrega partes del archivo (para adelantar un video o leer el comienzo de un texto)', async () => {
+  const texto = Buffer.from('0123456789'.repeat(100));
+  const subida = await api(presidente).subir(personalPresidente, texto, 'largo.txt');
+  const parte = await api(presidente).get(`/archivos/${subida.body.id}/vista`).set('Range', 'bytes=0-9');
+  assert.equal(parte.status, 206);
+  assert.equal(parte.text, '0123456789');
+  assert.equal(parte.headers['content-range'], `bytes 0-9/${texto.length}`);
+});
+
 test('nadie de la directiva puede tocar el espacio personal de otro', async () => {
   const privado = await api(presidente).subir(personalPresidente, PDF, 'privado.pdf');
   assert.equal(privado.status, 201);

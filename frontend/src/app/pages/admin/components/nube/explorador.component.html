@@ -193,42 +193,46 @@
                     <td></td>
                   }
                   <td class="cell-actions">
-                    <app-menu [etiqueta]="'Acciones de la carpeta ' + c.nombre">
+                    <div class="nube-acciones">
                       <button
                         type="button"
-                        class="menu__item"
-                        role="menuitem"
+                        class="icon-btn"
+                        [attr.aria-label]="'Renombrar la carpeta ' + c.nombre"
+                        title="Renombrar"
                         (click)="renombrar(c, 'carpeta')"
                       >
-                        <i class="ri-edit-line" aria-hidden="true"></i> Renombrar
+                        <i class="ri-edit-line" aria-hidden="true"></i>
                       </button>
                       <button
                         type="button"
-                        class="menu__item"
-                        role="menuitem"
-                        (click)="mover(c, 'carpeta')"
+                        class="icon-btn icon-btn--danger"
+                        [attr.aria-label]="'Enviar a la papelera la carpeta ' + c.nombre"
+                        title="Enviar a la papelera"
+                        (click)="eliminar(c, 'carpeta')"
                       >
-                        <i class="ri-folder-transfer-line" aria-hidden="true"></i> Mover a…
+                        <i class="ri-delete-bin-line" aria-hidden="true"></i>
                       </button>
-                      @if (!esCompartido()) {
+                      <app-menu [etiqueta]="'Más acciones de la carpeta ' + c.nombre">
                         <button
                           type="button"
                           class="menu__item"
                           role="menuitem"
-                          (click)="pasarAlCompartido(c, 'carpeta')"
+                          (click)="mover(c, 'carpeta')"
                         >
-                          <i class="ri-team-line" aria-hidden="true"></i> Pasar al compartido
+                          <i class="ri-folder-transfer-line" aria-hidden="true"></i> Mover a…
                         </button>
-                      }
-                      <button
-                        type="button"
-                        class="menu__item menu__item--danger"
-                        role="menuitem"
-                        (click)="eliminar(c, 'carpeta')"
-                      >
-                        <i class="ri-delete-bin-line" aria-hidden="true"></i> Enviar a la papelera
-                      </button>
-                    </app-menu>
+                        @if (!esCompartido()) {
+                          <button
+                            type="button"
+                            class="menu__item"
+                            role="menuitem"
+                            (click)="pasarAlCompartido(c, 'carpeta')"
+                          >
+                            <i class="ri-team-line" aria-hidden="true"></i> Pasar al compartido
+                          </button>
+                        }
+                      </app-menu>
+                    </div>
                   </td>
                 </tr>
               }
@@ -246,60 +250,64 @@
                     <td>{{ a.subido_por }}</td>
                   }
                   <td class="cell-actions">
-                    <app-menu [etiqueta]="'Acciones del archivo ' + a.nombre">
+                    <div class="nube-acciones">
                       <button
                         type="button"
-                        class="menu__item"
-                        role="menuitem"
-                        (click)="descargar(a)"
-                      >
-                        <i class="ri-download-2-line" aria-hidden="true"></i> Descargar
-                      </button>
-                      @if (a.vista_previa) {
-                        <button
-                          type="button"
-                          class="menu__item"
-                          role="menuitem"
-                          (click)="viendo.set(a)"
-                        >
-                          <i class="ri-eye-line" aria-hidden="true"></i> Vista previa
-                        </button>
-                      }
-                      <button
-                        type="button"
-                        class="menu__item"
-                        role="menuitem"
+                        class="icon-btn"
+                        [attr.aria-label]="'Renombrar el archivo ' + a.nombre"
+                        title="Renombrar"
                         (click)="renombrar(a, 'archivo')"
                       >
-                        <i class="ri-edit-line" aria-hidden="true"></i> Renombrar
+                        <i class="ri-edit-line" aria-hidden="true"></i>
                       </button>
                       <button
                         type="button"
-                        class="menu__item"
-                        role="menuitem"
-                        (click)="mover(a, 'archivo')"
+                        class="icon-btn icon-btn--danger"
+                        [attr.aria-label]="'Enviar a la papelera el archivo ' + a.nombre"
+                        title="Enviar a la papelera"
+                        (click)="eliminar(a, 'archivo')"
                       >
-                        <i class="ri-folder-transfer-line" aria-hidden="true"></i> Mover a…
+                        <i class="ri-delete-bin-line" aria-hidden="true"></i>
                       </button>
-                      @if (!esCompartido()) {
+                      <app-menu [etiqueta]="'Más acciones del archivo ' + a.nombre">
                         <button
                           type="button"
                           class="menu__item"
                           role="menuitem"
-                          (click)="pasarAlCompartido(a, 'archivo')"
+                          (click)="descargar(a)"
                         >
-                          <i class="ri-team-line" aria-hidden="true"></i> Pasar al compartido
+                          <i class="ri-download-2-line" aria-hidden="true"></i> Descargar
                         </button>
-                      }
-                      <button
-                        type="button"
-                        class="menu__item menu__item--danger"
-                        role="menuitem"
-                        (click)="eliminar(a, 'archivo')"
-                      >
-                        <i class="ri-delete-bin-line" aria-hidden="true"></i> Enviar a la papelera
-                      </button>
-                    </app-menu>
+                        @if (a.vista_previa) {
+                          <button
+                            type="button"
+                            class="menu__item"
+                            role="menuitem"
+                            (click)="viendo.set(a)"
+                          >
+                            <i class="ri-eye-line" aria-hidden="true"></i> Vista previa
+                          </button>
+                        }
+                        <button
+                          type="button"
+                          class="menu__item"
+                          role="menuitem"
+                          (click)="mover(a, 'archivo')"
+                        >
+                          <i class="ri-folder-transfer-line" aria-hidden="true"></i> Mover a…
+                        </button>
+                        @if (!esCompartido()) {
+                          <button
+                            type="button"
+                            class="menu__item"
+                            role="menuitem"
+                            (click)="pasarAlCompartido(a, 'archivo')"
+                          >
+                            <i class="ri-team-line" aria-hidden="true"></i> Pasar al compartido
+                          </button>
+                        }
+                      </app-menu>
+                    </div>
                   </td>
                 </tr>
               }
@@ -435,5 +443,11 @@
 }
 
 @if (viendo(); as v) {
-  <app-vista-previa [archivo]="v" (cerrar)="viendo.set(null)" (descargar)="descargar(v)" />
+  <app-vista-previa
+    [archivo]="v"
+    (cerrar)="viendo.set(null)"
+    (descargar)="descargar(v)"
+    (renombrar)="viendo.set(null); renombrar(v, 'archivo')"
+    (eliminar)="viendo.set(null); eliminar(v, 'archivo')"
+  />
 }
