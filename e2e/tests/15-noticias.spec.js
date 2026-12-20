@@ -50,8 +50,11 @@ test.describe('lectura pública (datos sembrados: 8 noticias)', () => {
   test('las imágenes de las noticias cargan desde el servidor sin iniciar sesión', async ({ page }) => {
     await page.goto('/noticias/todas');
     await expect(tarjetas(page)).toHaveCount(8);
-    const cargadas = await page.locator('article.noticia-card img').evaluateAll((imgs) => imgs.map((i) => i.complete && i.naturalWidth > 0));
-    expect(cargadas.every(Boolean)).toBe(true);
+    // Las imágenes usan loading="lazy": cada una se trae a la vista y se espera a que termine de cargar.
+    for (const imagen of await page.locator('article.noticia-card img').all()) {
+      await imagen.scrollIntoViewIfNeeded();
+      await expect.poll(() => imagen.evaluate((i) => i.complete && i.naturalWidth > 0)).toBe(true);
+    }
   });
 
   test('el archivo lista todas las noticias, pagina y recuerda la página en la dirección', async ({ page }) => {
