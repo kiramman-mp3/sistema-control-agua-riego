@@ -21,7 +21,7 @@ const BLOQUEO_ESPACIO = "SELECT id FROM nube_espacios WHERE tipo = 'COMPARTIDO' 
 const NOMBRE_CORTO = (alias) =>
   `TRIM(CONCAT(SUBSTRING_INDEX(${alias}.nombres, ' ', 1), ' ', SUBSTRING_INDEX(${alias}.apellidos, ' ', 1)))`;
 
-/** "1,2 GB", "350 KB"… en el formato de Ecuador. */
+/** "1.2 GB", "350 KB"… con punto decimal, como el resto del sistema ($8,301.00). */
 function formatoBytes(bytes) {
   const unidades = ['bytes', 'KB', 'MB', 'GB', 'TB'];
   let valor = Number(bytes) || 0;
@@ -31,7 +31,7 @@ function formatoBytes(bytes) {
     i += 1;
   }
   const decimales = i === 0 || valor >= 100 ? 0 : 1;
-  return `${valor.toLocaleString('es-EC', { maximumFractionDigits: decimales, minimumFractionDigits: 0 })} ${unidades[i]}`;
+  return `${valor.toLocaleString('en-US', { maximumFractionDigits: decimales, minimumFractionDigits: 0 })} ${unidades[i]}`;
 }
 
 const espacioInsuficiente = (libre, tamano) =>
